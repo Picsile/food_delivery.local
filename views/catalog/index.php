@@ -15,12 +15,6 @@ $this->title = 'Каталог';
 ?>
 <div class="product-index">
 
-    <?php if (Yii::$app->user->identity?->isAdmin): ?>
-        <p>
-            <?= Html::a('Create Product', ['create'], ['class' => 'btn btn-success']) ?>
-        </p>
-    <?php endif; ?>
-
     <?php Pjax::begin(); ?>
 
     <div class="d-flex flex-row gap-3">

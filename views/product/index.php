@@ -1,15 +1,17 @@
 <?php
 
+use app\models\Product;
 use yii\helpers\Html;
+use yii\helpers\Url;
+use yii\grid\ActionColumn;
 use yii\widgets\LinkPager;
 use yii\widgets\ListView;
 use yii\widgets\Pjax;
-
 /** @var yii\web\View $this */
 /** @var app\models\ProductSearch $searchModel */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
-$this->title = 'Каталог';
+$this->title = 'Products';
 // $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="product-index">

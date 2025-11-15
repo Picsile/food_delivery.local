@@ -38,12 +38,30 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
             'brandUrl' => Yii::$app->homeUrl,
             'options' => ['class' => 'navbar-expand-md navbar-light fs-5 py-4']
         ]);
+
+        // Центральная панель новигации
         echo Nav::widget([
             'options' => ['class' => 'navbar-nav navbar-nav-center w-80'],
             'items' => [
-                ['label' => 'Каталог', 'url' => ['/catalog/index']],
+
+                !Yii::$app->user->identity?->isAdmin
+                    ? ['label' => 'Каталог', 'url' => ['/catalog/index']]
+                    : '',
+
+                Yii::$app->user->identity?->isAdmin
+                    ? ['label' => 'Каталог', 'url' => ['/product/index']]
+                    : '',
+
+                Yii::$app->user->identity?->isAdmin
+                    ? ['label' => 'Категории', 'url' => ['/category/index']]
+                    : '',
+                Yii::$app->user->identity?->isAdmin
+                    ? ['label' => 'Пользователи', 'url' => ['/user/index']]
+                    : "",
             ]
         ]);
+
+        // Правая панель новигации
         echo Nav::widget([
             'options' => ['class' => 'navbar-nav navbar-nav-right d-flex gap-2'],
             'items' => [

@@ -1,0 +1,11 @@
+.btn-side {
+    padding-top: 33px;
+}
+
+.btn-icon-edit svg {
+    stroke: black;
+}
+
+.btn-icon-edit svg:hover {
+    stroke: gray;
+}
