@@ -1,3 +1,22 @@
+:root {
+   --light: rgb(248, 248, 248);
+   --base-text: rgba(0, 0, 0, 0.7);
+   --border: rgba(0, 0, 0, 0.3);
+}
+
+body {
+   background: linear-gradient(135deg, rgba(247, 247, 247, 1), rgba(245, 245, 245, 1) 100%);
+   color: var(--base-text) !important;
+}
+
+body::-webkit-scrollbar {
+   display: none;
+}
+
+#main .container {
+   padding: 0 !important;
+}
+
 @font-face {
    font-family: "Inter";
    src: url("../assets/fonts/Inter.ttf") format("truetype");
@@ -12,40 +31,32 @@ h4,
 h5,
 p,
 span,
-label {
+label,
+.btn,
+.alert {
    font-family: "Inter";
 }
 
-body {
-   background-color: rgb(243, 243, 243);
+.alert {
+   position: fixed;
+   left: 50%;
+   font-size: 20px;
+   padding-left: 40px !important;
+   padding-right: 60px !important;
+   border: none !important;
+   border-radius: 20px;
+   transition: 0.4s !important;
+   transform: translate(-50%, -25px);
+   animation: alert 0.5s ease-out 1;
 }
 
-/* .container {
-    padding-top: 0 !important;
-} */
-
-/* Header */
-#header .collapse {
-   display: flex;
-   justify-content: space-between;
+@keyframes alert {
+   0% {
+      opacity: 0;
+      transform: translate(-50%, -120px);
+   }
+   100% {
+      opacity: 1;
+      transform: translate(-50%, -25px);
+   }
 }
-
-/* .navbar-nav-center {
-   margin: 0 100px;
-}
-
-.navbar-nav-right .nav-link {
-   padding: 8px 26px !important;
-   border: 1px solid rgba(0, 0, 0, 0.65);
-   border-radius: 50px;
-}
-
-.navbar-nav-right .nav-link:hover {
-   border: 1px solid black;
-} */
-
-/* Form */
-/* .register-form {
-   width: 600px;
-   background-color: white;
-} */

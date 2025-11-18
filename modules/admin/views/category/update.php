@@ -12,10 +12,16 @@ $this->title = 'Изменение категории: ' . $model->title;
 ?>
 <div class="category-update">
 
-    <h3><?= Html::encode($this->title) ?></h1>
+    <div class="d-flex justify-content-center w-100">
+        <div class="form-wrapper">
+            <div class="form form-create-category">
+                <h3><?= Html::encode($this->title) ?></h3>
 
-    <?= $this->render('_form', [
-        'model' => $model,
-    ]) ?>
+                <?= $this->render('_form', [
+                    'model' => $model,
+                ]) ?>
+            </div>
+        </div>
+    </div>
 
 </div>

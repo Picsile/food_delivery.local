@@ -1,11 +1,114 @@
-.btn-side {
-    padding-top: 33px;
+.form-wrapper {
+  margin: 100px 0;
 }
 
-.btn-icon-edit svg {
-    stroke: black;
+.form {
+  background-color: white;
+  padding: 75px !important;
+  border: none !important;
+  border-radius: 36px;
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.05);
 }
 
-.btn-icon-edit svg:hover {
-    stroke: gray;
+.form-create-category {
+   width: max-content;
+}
+
+.form-create-category .field-category-title {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.form-register, .form-login  {
+  width: 576px;
+}
+
+.form h3 {
+  /* text-align: center; */
+  padding-bottom: 22px;
+}
+
+.form-create-category h3 {
+  font-size: 32px;
+}
+
+.form label {
+  font-size: 18px;
+}
+
+.form-create-category .field-category-title input {
+  margin-bottom: -1rem !important;
+}
+
+/* Input */
+input {
+  height: 48px;
+  font-size: 18px;
+  border-radius: 12px !important;
+}
+
+.form-check-input {
+  border-radius: 4px !important;
+}
+
+/* Decor Circle */
+.decor-circle-orange {
+  position: absolute;
+  top: 0;
+  left: -50%;
+  z-index: -10;
+  width: 577px;
+  height: 577px;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(230, 181, 75, 0.5),
+    rgba(230, 181, 75, 0.31) 50%,
+    rgba(230, 181, 75, 0) 100%
+  );
+}
+
+.decor-circle-pink {
+  position: absolute;
+  bottom: 5%;
+  left: -40%;
+  z-index: -10;
+  width: 577px;
+  height: 577px;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(219, 96, 147, 0.5),
+    rgba(219, 96, 147, 0.31) 46%,
+    rgba(219, 96, 147, 0) 100%
+  );
+}
+
+.decor-circle-green {
+  position: absolute;
+  top: 10%;
+  right: -35%;
+  z-index: -10;
+  width: 458px;
+  height: 458px;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(152, 213, 148, 0.5),
+    rgba(152, 213, 148, 0.31) 50%,
+    rgba(152, 213, 148, 0) 100%
+  );
+}
+
+.decor-circle-yellow {
+  position: absolute;
+  bottom: 0;
+  right: -40%;
+  z-index: -10;
+  width: 577px;
+  height: 577px;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(238, 204, 33, 0.5),
+    rgba(238, 204, 33, 0.31) 62%,
+    rgba(238, 204, 33, 0) 100%
+  );
 }

@@ -62,18 +62,18 @@ class Product extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => '',
-            'category_id' => 'Category ID',
-            'title' => 'Title',
-            'description' => 'Description',
-            'cost' => 'Cost',
-            'energy' => 'Energy',
+            'id' => 'Код товара',
+            'category_id' => 'Категория',
+            'title' => 'Название',
+            'description' => 'Описание',
+            'cost' => 'Цена',
+            'energy' => 'Энергитическая ценность',
             'proteins' => 'Белки',
             'fats' => 'Жиры',
             'carbohydrates' => 'Углеводы',
-            'weight' => 'Weight',
-            'shelf_life_in_days' => 'Shelf Life In Days',
-            'amount' => 'Amount',
+            'weight' => 'Вес',
+            'shelf_life_in_days' => 'Срок годности (в днях)',
+            'amount' => 'Количество на складе',
         ];
     }
 

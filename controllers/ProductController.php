@@ -4,10 +4,13 @@ namespace app\controllers;
 
 use app\models\Product;
 use app\models\ProductSearch;
+use Symfony\Component\VarDumper\VarDumper;
 use Yii;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use app\models\ProductImage;
+use yii\web\UploadedFile;
 
 /**
  * ProductController implements the CRUD actions for Product model.
@@ -82,10 +85,22 @@ class ProductController extends Controller
     public function actionCreate()
     {
         $model = new Product();
+        $imageModel = new ProductImage();
 
         if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
+            if ($model->load($this->request->post()) && $imageModel->imageFile = UploadedFile::getInstance($imageModel, 'imageFile')) {
+
+                if ($model->save()) {
+
+                    if ($imageModel->upload()) {
+                        $imageModel->product_id = $model->id;
+                        if (!$imageModel->save(false)) {
+                            VarDumper::dump($imageModel->errors);
+                            die;
+                        }
+                    }
+                    return $this->redirect(['view', 'id' => $model->id]);
+                }
             }
         } else {
             $model->loadDefaultValues();
@@ -93,6 +108,7 @@ class ProductController extends Controller
 
         return $this->render('create', [
             'model' => $model,
+            'imageModel' => $imageModel,
         ]);
     }
 

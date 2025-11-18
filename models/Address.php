@@ -16,8 +16,6 @@ use Yii;
  */
 class Address extends \yii\db\ActiveRecord
 {
-
-
     /**
      * {@inheritdoc}
      */

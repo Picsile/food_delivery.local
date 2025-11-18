@@ -12,15 +12,13 @@ use yii\bootstrap5\ActiveForm;
 
     <?php $form = ActiveForm::begin(); ?>
 
-
-    <Div class="d-flex flex-wrap align-items-start">
+    <div class="d-flex flex-wrap align-items-start gap-3">
         <?= $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
 
-        <div class="form-group btn-side">
-            <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
+        <div class="btn-side">
+            <?= Html::submitButton('Сохранить', ['class' => 'btn btn-accent']) ?>
         </div>
-    </Div>
-
+    </div>
 
     <?php ActiveForm::end(); ?>
 

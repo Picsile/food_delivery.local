@@ -16,13 +16,13 @@ use yii\widgets\ActiveForm;
         'method' => 'get',
     ]); ?>
 
+    <div class="d-flex gap-2">
+        <?= $form->field($model, 'category_id')->label(false)->dropDownList(Category::getCategories(), ['prompt' => 'Категория', 'class' => 'filter']) ?>
 
-    <?= $form->field($model, 'category_id')->label(false)->dropDownList(Category::getCategories(), ['prompt' => 'Категория']) ?>
+        <?= Html::submitButton('Поиск', ['class' => 'btn btn-primary filter']) ?>
 
-    <!-- <div class="form-group">
-        <?= Html::submitButton('Search', ['class' => 'btn btn-primary']) ?>
-        <?= Html::resetButton('Reset', ['class' => 'btn btn-outline-secondary']) ?>
-    </div> -->
+        <?= Html::a('Сбросить', '/catalog', ['class' => 'btn btn-outline-secondary filter filter-reset']) ?>
+    </div>
 
     <?php ActiveForm::end(); ?>
 

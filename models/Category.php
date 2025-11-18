@@ -32,6 +32,8 @@ class Category extends \yii\db\ActiveRecord
         return [
             [['title'], 'required'],
             [['title'], 'string', 'max' => 255],
+
+            [['title'], 'match', 'pattern' => '/^[А-ЯЁ][а-яёА-ЯЁ\s]*$/u', 'message' => 'Название категории должно начинаться с заглавной буквы'],
         ];
     }
 

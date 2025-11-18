@@ -14,23 +14,29 @@ $this->title = 'Каталог';
 // $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="product-index">
+    <div class="header-border"></div>
 
     <?php Pjax::begin(); ?>
 
-    <div class="d-flex flex-row gap-3">
-        <?= $dataProvider->sort->link('cost') ?>
-        <?= $dataProvider->sort->link('title') ?>
+    <div class="d-flex justify-content-between gap-2">
+        <div class="d-flex gap-2">
+            <?= $dataProvider->sort->link('cost', ['class' => 'filter']) ?>
+            <?= $dataProvider->sort->link('title', ['class' => 'filter']) ?>
+        </div>
         <?= $this->render('_search', ['model' => $searchModel]); ?>
     </div>
 
-    <?= ListView::widget([
-        'dataProvider' => $dataProvider,
-        'pager' => [
-            'class' => LinkPager::class,
-        ],
-        'itemOptions' => ['class' => 'item'],
-        'itemView' => 'item',
-    ]) ?>
+    <div class="products">
+        <?= ListView::widget([
+            'dataProvider' => $dataProvider,
+            'pager' => [
+                'class' => LinkPager::class,
+            ],
+            'itemOptions' => ['class' => 'item'],
+            'itemView' => 'item',
+        ]) ?>
+    </div>
+
 
     <?php Pjax::end(); ?>
 

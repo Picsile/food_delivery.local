@@ -83,7 +83,7 @@ class RegisterForm extends Model
             $user = new User();
             $user->load($this->attributes, '');
             $user->password = Yii::$app->security->generatePasswordHash($user->password);
-            $user->role_id = '1';
+            $user->role_id = Role::getRoleByTitle('Client');
             $user->auth_key = Yii::$app->security->generateRandomString();
             if (!$user->save()) {
                 VarDumper::dump($user->errors);

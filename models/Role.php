@@ -56,4 +56,8 @@ class Role extends \yii\db\ActiveRecord
         return $this->hasMany(User::class, ['role_id' => 'id']);
     }
 
+    public static function getRoleByTitle($title): int
+    {
+        return static::findOne(['title' => $title])->id;
+    }
 }
