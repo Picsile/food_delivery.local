@@ -1,7 +1,10 @@
 :root {
    --light: rgb(248, 248, 248);
+   --text-black: rgba(0, 0, 0, 0.85);
    --base-text: rgba(0, 0, 0, 0.7);
    --border: rgba(0, 0, 0, 0.3);
+   --red: rgba(255, 0, 0, 0.9);
+   --accent: rgba(240, 124, 73, 1);
 }
 
 body {
@@ -46,8 +49,8 @@ label,
    border: none !important;
    border-radius: 20px;
    transition: 0.4s !important;
-   transform: translate(-50%, -25px);
-   animation: alert 0.5s ease-out 1;
+   transform: translate(-50%, -45px);
+   animation: alert 0.4s ease-out 1;
 }
 
 @keyframes alert {
@@ -57,6 +60,6 @@ label,
    }
    100% {
       opacity: 1;
-      transform: translate(-50%, -25px);
+      transform: translate(-50%, -45px);
    }
 }

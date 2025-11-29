@@ -4,14 +4,14 @@ use yii\helpers\Html;
 use yii\widgets\DetailView;
 
 /** @var yii\web\View $this */
-/** @var app\models\User $model */
+/** @var app\models\FeaturedProducts $model */
 
-$this->title = $model->name;
-$this->params['breadcrumbs'][] = ['label' => 'Users', 'url' => ['index']];
+$this->title = $model->id;
+$this->params['breadcrumbs'][] = ['label' => 'Featured Products', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 \yii\web\YiiAsset::register($this);
 ?>
-<div class="user-view">
+<div class="featured-products-view">
 
     <h1><?= Html::encode($this->title) ?></h1>
 
@@ -30,15 +30,8 @@ $this->params['breadcrumbs'][] = $this->title;
         'model' => $model,
         'attributes' => [
             'id',
-            'name',
-            'surname',
-            'patronymic',
-            'login',
-            'email:email',
-            'phone',
-            'password',
-            'role_id',
-            'auth_key',
+            'user_id',
+            'product_id',
         ],
     ]) ?>
 

@@ -29,7 +29,7 @@
 }
 
 #header .collapse {
-   display: flex;
+   /* display: flex; */
    justify-content: space-between;
    align-items: center;
    width: 100%;
@@ -61,4 +61,16 @@
    display: flex;
    align-items: center;
    gap: 8px;
+}
+
+#cart-count {
+   background-color: var(--base-text);
+   font-size: 16px;
+   color: white;
+   padding: 1px 10px;
+   border-radius: 100px;
+}
+
+.nav-link.active #cart-count {
+   background-color: var(--text-black) !important;
 }

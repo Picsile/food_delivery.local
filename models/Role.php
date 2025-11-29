@@ -60,4 +60,9 @@ class Role extends \yii\db\ActiveRecord
     {
         return static::findOne(['title' => $title])->id;
     }
+
+    public static function getRoles(): array
+    {
+        return static::find()->indexBy('id')->select('title')->column();
+    }
 }

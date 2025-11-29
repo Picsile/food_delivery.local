@@ -69,4 +69,8 @@ class Address extends \yii\db\ActiveRecord
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    public static function getAddress(): array
+    {
+        return static::find()->indexBy('id')->select('address')->column();
+    }
 }

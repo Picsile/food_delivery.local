@@ -1,7 +1,7 @@
 .filter {
    display: flex;
    align-items: center;
-   gap: 2px;
+   gap: 2px;;
    height: 40px;
    background-color: var(--light);
    text-decoration: none;
@@ -11,9 +11,18 @@
    border-radius: 100px;
 }
 
+.filter-search {
+   padding-right: 70px !important;
+}
+
 .filter-reset {
    background-color: rgba(0, 0, 0, 0.8);
    color: white;
+   border: none !important;
+}
+
+.filter-reset:hover {
+   background-color: var(--base-text);
 }
 
 .filter .asc {

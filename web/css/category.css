@@ -1,18 +1,14 @@
-.category .list-view {
-  padding-top: 12px;
-}
-
-.category .item {
+.categoryes .item {
   display: flex;
   justify-content: space-between;
   align-items: center;
   background-color: var(--light);
   border: 1px solid var(--border);
   border-radius: 22px;
-  margin: 16px 0;
+  margin-bottom: 16px;
 }
 
-.category .item-content {
+.categoryes .item-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -22,16 +18,16 @@
   padding: 10px 20px;
 }
 
-.category .item-btns {
+.categoryes .item-btns {
   display: flex;
   gap: 10px;
 }
 
-.category .item-btns svg {
+.categoryes .item-btns svg {
   stroke: var(--base-text);
   transition: 0.4s;
 }
 
-.category .item-btns svg:hover {
+.categoryes .item-btns svg:hover {
   stroke: black;
 }

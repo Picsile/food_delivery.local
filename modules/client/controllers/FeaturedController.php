@@ -1,35 +1,18 @@
 <?php
 
-namespace app\controllers;
+namespace app\modules\client\controllers;
 
-use app\models\Product;
-use app\models\ProductSearch;
-use Symfony\Component\VarDumper\VarDumper;
-use Yii;
+use app\models\FeaturedProducts;
+use app\modules\client\models\FeaturedProductsSearch;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
-use app\models\ProductImage;
-use yii\web\UploadedFile;
 
 /**
- * ProductController implements the CRUD actions for Product model.
+ * FeaturedController implements the CRUD actions for FeaturedProducts model.
  */
-class ProductController extends Controller
+class FeaturedController extends Controller
 {
-    public function beforeAction($action)
-    {
-        if (!parent::beforeAction($action)) {
-            return false;
-        }
-
-        if (!Yii::$app->user->identity?->isAdmin) {
-            return $this->redirect('/');
-        }
-
-        return true;
-    }
-
     /**
      * @inheritDoc
      */
@@ -39,7 +22,7 @@ class ProductController extends Controller
             parent::behaviors(),
             [
                 'verbs' => [
-                    'class' => VerbFilter::class,
+                    'class' => VerbFilter::className(),
                     'actions' => [
                         'delete' => ['POST'],
                     ],
@@ -49,13 +32,13 @@ class ProductController extends Controller
     }
 
     /**
-     * Lists all Product models.
+     * Lists all FeaturedProducts models.
      *
      * @return string
      */
     public function actionIndex()
     {
-        $searchModel = new ProductSearch();
+        $searchModel = new FeaturedProductsSearch();
         $dataProvider = $searchModel->search($this->request->queryParams);
 
         return $this->render('index', [
@@ -65,8 +48,8 @@ class ProductController extends Controller
     }
 
     /**
-     * Displays a single Product model.
-     * @param int $id 
+     * Displays a single FeaturedProducts model.
+     * @param int $id ID
      * @return string
      * @throws NotFoundHttpException if the model cannot be found
      */
@@ -78,29 +61,17 @@ class ProductController extends Controller
     }
 
     /**
-     * Creates a new Product model.
+     * Creates a new FeaturedProducts model.
      * If creation is successful, the browser will be redirected to the 'view' page.
      * @return string|\yii\web\Response
      */
     public function actionCreate()
     {
-        $model = new Product();
-        $imageModel = new ProductImage();
+        $model = new FeaturedProducts();
 
         if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $imageModel->imageFile = UploadedFile::getInstance($imageModel, 'imageFile')) {
-
-                if ($model->save()) {
-
-                    if ($imageModel->upload()) {
-                        $imageModel->product_id = $model->id;
-                        if (!$imageModel->save(false)) {
-                            VarDumper::dump($imageModel->errors);
-                            die;
-                        }
-                    }
-                    return $this->redirect(['view', 'id' => $model->id]);
-                }
+            if ($model->load($this->request->post()) && $model->save()) {
+                return $this->redirect(['view', 'id' => $model->id]);
             }
         } else {
             $model->loadDefaultValues();
@@ -108,14 +79,13 @@ class ProductController extends Controller
 
         return $this->render('create', [
             'model' => $model,
-            'imageModel' => $imageModel,
         ]);
     }
 
     /**
-     * Updates an existing Product model.
+     * Updates an existing FeaturedProducts model.
      * If update is successful, the browser will be redirected to the 'view' page.
-     * @param int $id 
+     * @param int $id ID
      * @return string|\yii\web\Response
      * @throws NotFoundHttpException if the model cannot be found
      */
@@ -133,9 +103,9 @@ class ProductController extends Controller
     }
 
     /**
-     * Deletes an existing Product model.
+     * Deletes an existing FeaturedProducts model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
-     * @param int $id 
+     * @param int $id ID
      * @return \yii\web\Response
      * @throws NotFoundHttpException if the model cannot be found
      */
@@ -147,15 +117,15 @@ class ProductController extends Controller
     }
 
     /**
-     * Finds the Product model based on its primary key value.
+     * Finds the FeaturedProducts model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
-     * @param int $id 
-     * @return Product the loaded model
+     * @param int $id ID
+     * @return FeaturedProducts the loaded model
      * @throws NotFoundHttpException if the model cannot be found
      */
     protected function findModel($id)
     {
-        if (($model = Product::findOne(['id' => $id])) !== null) {
+        if (($model = FeaturedProducts::findOne(['id' => $id])) !== null) {
             return $model;
         }
 

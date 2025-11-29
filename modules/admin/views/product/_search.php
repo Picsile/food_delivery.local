@@ -1,10 +1,11 @@
 <?php
 
-use yii\helpers\Html;
-use yii\widgets\ActiveForm;
+use app\models\Category;
+use yii\bootstrap5\Html;
+use yii\bootstrap5\ActiveForm;
 
 /** @var yii\web\View $this */
-/** @var app\modules\admin\models\ProductController $model */
+/** @var app\models\ProductSearch $model */
 /** @var yii\widgets\ActiveForm $form */
 ?>
 
@@ -13,38 +14,14 @@ use yii\widgets\ActiveForm;
     <?php $form = ActiveForm::begin([
         'action' => ['index'],
         'method' => 'get',
-        'options' => [
-            'data-pjax' => 1
-        ],
     ]); ?>
 
-    <?= $form->field($model, 'id') ?>
+    <div class="d-flex gap-2">
+        <?= $form->field($model, 'category_id')->label(false)->dropDownList(Category::getCategories(), ['prompt' => 'Категория', 'class' => 'filter filter-search']) ?>
 
-    <?= $form->field($model, 'category_id') ?>
+        <?= Html::submitButton('Поиск', ['class' => 'btn btn-primary filter']) ?>
 
-    <?= $form->field($model, 'title') ?>
-
-    <?= $form->field($model, 'description') ?>
-
-    <?= $form->field($model, 'cost') ?>
-
-    <?php // echo $form->field($model, 'energy') ?>
-
-    <?php // echo $form->field($model, 'proteins') ?>
-
-    <?php // echo $form->field($model, 'fats') ?>
-
-    <?php // echo $form->field($model, 'carbohydrates') ?>
-
-    <?php // echo $form->field($model, 'weight') ?>
-
-    <?php // echo $form->field($model, 'shelf_life_in_days') ?>
-
-    <?php // echo $form->field($model, 'amount') ?>
-
-    <div class="form-group">
-        <?= Html::submitButton('Search', ['class' => 'btn btn-primary']) ?>
-        <?= Html::resetButton('Reset', ['class' => 'btn btn-outline-secondary']) ?>
+        <?= Html::a('Сбросить', '/catalog', ['class' => 'btn btn-outline-secondary filter filter-reset']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>

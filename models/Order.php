@@ -10,8 +10,9 @@ use Yii;
  * @property int $id
  * @property int $user_id
  * @property int $address_id
- * @property string $comment
  * @property string $phone
+ * @property string $comment
+ * @property int $pay_type_id
  * @property int $amount
  * @property float $sum
  * @property int $status_id
@@ -22,6 +23,7 @@ use Yii;
  * @property Complaint[] $complaints
  * @property Delivery $delivery
  * @property OrderItem[] $orderItems
+ * @property PayType $payType
  * @property Status $status
  * @property User $user
  */
@@ -43,13 +45,14 @@ class Order extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['user_id', 'address_id', 'comment', 'phone', 'amount', 'sum', 'status_id'], 'required'],
-            [['user_id', 'address_id', 'amount', 'status_id'], 'integer'],
+            [['user_id', 'address_id', 'phone', 'comment', 'pay_type_id', 'amount', 'sum', 'status_id'], 'required'],
+            [['user_id', 'address_id', 'pay_type_id', 'amount', 'status_id'], 'integer'],
             [['comment'], 'string'],
             [['sum'], 'number'],
             [['created_at'], 'safe'],
             [['phone'], 'string', 'max' => 255],
             [['address_id'], 'exist', 'skipOnError' => true, 'targetClass' => Address::class, 'targetAttribute' => ['address_id' => 'id']],
+            [['pay_type_id'], 'exist', 'skipOnError' => true, 'targetClass' => PayType::class, 'targetAttribute' => ['pay_type_id' => 'id']],
             [['status_id'], 'exist', 'skipOnError' => true, 'targetClass' => Status::class, 'targetAttribute' => ['status_id' => 'id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
         ];
@@ -64,8 +67,9 @@ class Order extends \yii\db\ActiveRecord
             'id' => 'ID',
             'user_id' => 'User ID',
             'address_id' => 'Address ID',
-            'comment' => 'Comment',
             'phone' => 'Phone',
+            'comment' => 'Comment',
+            'pay_type_id' => 'Pay Type ID',
             'amount' => 'Amount',
             'sum' => 'Sum',
             'status_id' => 'Status ID',
@@ -124,6 +128,16 @@ class Order extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[PayType]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getPayType()
+    {
+        return $this->hasOne(PayType::class, ['id' => 'pay_type_id']);
+    }
+
+    /**
      * Gets query for [[Status]].
      *
      * @return \yii\db\ActiveQuery
@@ -143,4 +157,15 @@ class Order extends \yii\db\ActiveRecord
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    public static function createOrder($cart_id) : int {
+        $cart = Cart::findOne($cart_id);
+
+        try {
+                    $order = new static;
+            $order->user_id = Yii::$app->user->id;
+
+        } catch (\Throwable $th) {
+        }
+        return 
+    }
 }

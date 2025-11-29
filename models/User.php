@@ -36,8 +36,6 @@ use yii\web\IdentityInterface;
  */
 class User extends ActiveRecord implements IdentityInterface
 {
-
-
     /**
      * {@inheritdoc}
      */
@@ -71,7 +69,7 @@ class User extends ActiveRecord implements IdentityInterface
             'name' => 'Name',
             'surname' => 'Surname',
             'patronymic' => 'Patronymic',
-            'login' => 'Login',
+            'login' => 'Логин',
             'email' => 'Email',
             'phone' => 'Phone',
             'password' => 'Password',

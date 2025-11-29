@@ -4,14 +4,14 @@ use yii\helpers\Html;
 use yii\widgets\DetailView;
 
 /** @var yii\web\View $this */
-/** @var app\models\Product $model */
+/** @var app\models\Order $model */
 
-$this->title = $model->title;
-$this->params['breadcrumbs'][] = ['label' => 'Products', 'url' => ['index']];
+$this->title = $model->id;
+$this->params['breadcrumbs'][] = ['label' => 'Orders', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 \yii\web\YiiAsset::register($this);
 ?>
-<div class="product-view">
+<div class="order-view">
 
     <h1><?= Html::encode($this->title) ?></h1>
 
@@ -30,17 +30,14 @@ $this->params['breadcrumbs'][] = $this->title;
         'model' => $model,
         'attributes' => [
             'id',
-            'category_id',
-            'title',
-            'description:ntext',
-            'cost',
-            'energy',
-            'proteins',
-            'fats',
-            'carbohydrates',
-            'weight',
-            'shelf_life_in_days',
+            'user_id',
+            'address_id',
+            'comment:ntext',
+            'phone',
             'amount',
+            'sum',
+            'status_id',
+            'created_at',
         ],
     ]) ?>
 

@@ -33,7 +33,9 @@ class Cart extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['user_id', 'amount', 'sum'], 'required'],
+            [['amount'], 'default', 'value' => 0],
+            [['sum'], 'default', 'value' => 0.00],
+            [['user_id'], 'required'],
             [['user_id', 'amount'], 'integer'],
             [['sum'], 'number'],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
@@ -73,4 +75,63 @@ class Cart extends \yii\db\ActiveRecord
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    public static function create()
+    {
+        $model = new static();
+        $model->user_id = Yii::$app->user->id;
+        $model->save();
+        return $model;
+    }
+
+    public function addItem($product_id)
+    {
+        $item = CartItem::findOne(['cart_id' => $this->id, 'product_id' => $product_id]);
+
+        if (!$item) {
+            $item = new CartItem();
+            $item->cart_id = $this->id;
+            $item->product_id = $product_id;
+            $item->cost = $item->product->cost;
+        }
+
+        $item->amount++;
+        $item->sum += $item->cost;
+        $item->save();
+
+        $this->amount++;
+        $this->sum += $item->product->cost;
+        $this->save();
+    }
+
+    public function removeItem($product_id)
+    {
+        $item = CartItem::findOne(['product_id' => $product_id]);
+        if ($item->amount > 1) {
+            $item->amount--;
+            $item->sum -= $item->cost;
+            $item->save();
+
+            $this->amount--;
+            $this->sum -= $item->product->cost;
+            $this->save();
+        } else {
+            $this->delItem($product_id);
+        }
+    }
+
+    public function delItem($product_id)
+    {
+        $item = CartItem::findOne(['product_id' => $product_id]);
+
+        $this->amount -= $item->amount;
+        $this->sum -= $item->product->cost;
+
+        $item->delete();
+        $this->save();
+    }
+
+    public static function getCount(): int
+    {
+        return static::findOne(['user_id' => Yii::$app->user->id])?->amount ?? 0;
+    }
 }

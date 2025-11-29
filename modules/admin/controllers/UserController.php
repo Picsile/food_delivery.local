@@ -1,10 +1,11 @@
 <?php
 
-namespace app\controllers;
+namespace app\modules\admin\controllers;
 
 use app\models\Role;
 use app\models\User;
-use app\models\UserSearch;
+use app\modules\admin\models\UserSearch;
+use Symfony\Component\VarDumper\VarDumper;
 use Yii;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
@@ -86,10 +87,14 @@ class UserController extends Controller
     {
         $model = $this->findModel($id);
 
-        if ($this->request->isPost && $model->load($this->request->post())) {
+        if ($this->request->isPost) {
 
             $model->role_id = Role::getRoleByTitle($title);
+
             if ($model->save(false)) {
+                if ($title === 'Client') {
+                    Yii::$app->session->setFlash('success', 'Статус пользователя успешно изменён на "Клиент"!');
+                }
                 if ($title === 'Piker') {
                     Yii::$app->session->setFlash('success', 'Статус пользователя успешно изменён на "Сборщик"!');
                 }
@@ -100,7 +105,7 @@ class UserController extends Controller
             }
         }
 
-        return $this->render('change-role', [
+        return $this->render('view', [
             'model' => $model,
         ]);
     }

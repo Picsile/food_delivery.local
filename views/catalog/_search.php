@@ -21,7 +21,7 @@ use yii\widgets\ActiveForm;
 
         <?= Html::submitButton('Поиск', ['class' => 'btn btn-primary filter']) ?>
 
-        <?= Html::a('Сбросить', '/catalog', ['class' => 'btn btn-outline-secondary filter filter-reset']) ?>
+        <?= Html::a('Сбросить', '/catalog/', ['class' => 'btn btn-outline-secondary filter filter-reset']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>
