@@ -3,13 +3,13 @@
 use yii\helpers\Html;
 
 /** @var yii\web\View $this */
-/** @var app\models\FeaturedProducts $model */
+/** @var app\models\Order $model */
 
-$this->title = 'Create Featured Products';
-$this->params['breadcrumbs'][] = ['label' => 'Featured Products', 'url' => ['index']];
+$this->title = 'Create Order';
+$this->params['breadcrumbs'][] = ['label' => 'Orders', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
-<div class="featured-products-create">
+<div class="order-create">
 
     <h1><?= Html::encode($this->title) ?></h1>
 

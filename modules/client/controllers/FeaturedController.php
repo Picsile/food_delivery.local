@@ -23,7 +23,7 @@ class FeaturedController extends Controller
             parent::behaviors(),
             [
                 'verbs' => [
-                    'class' => VerbFilter::className(),
+                    'class' => VerbFilter::class,
                     'actions' => [
                         'delete' => ['POST'],
                     ],
@@ -48,19 +48,6 @@ class FeaturedController extends Controller
         ]);
     }
 
-    /**
-     * Displays a single FeaturedProducts model.
-     * @param int $id ID
-     * @return string
-     * @throws NotFoundHttpException if the model cannot be found
-     */
-    public function actionView($id)
-    {
-        return $this->render('view', [
-            'model' => $this->findModel($id),
-        ]);
-    }
-
     // Добавить товар в избранное
     public function actionAdd($product_id)
     {
@@ -71,25 +58,11 @@ class FeaturedController extends Controller
         return $this->asJson($model->save());
     }
 
-    // Удалить товар из избранного
-    public function actionDel($product_id)
+    // Удалить товар из избранного 
+    public function actionDelete($product_id)
     {
         $model = FeaturedProducts::findOne(['product_id' => $product_id, 'user_id' => Yii::$app->user->id]);
         return $this->asJson($model->delete());
-    }
-
-    /**
-     * Deletes an existing FeaturedProducts model.
-     * If deletion is successful, the browser will be redirected to the 'index' page.
-     * @param int $id ID
-     * @return \yii\web\Response
-     * @throws NotFoundHttpException if the model cannot be found
-     */
-    public function actionDelete($id)
-    {
-        $this->findModel($id)->delete();
-
-        return $this->redirect(['index']);
     }
 
     /**

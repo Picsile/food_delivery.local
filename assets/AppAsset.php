@@ -31,6 +31,8 @@ class AppAsset extends AssetBundle
         'css/product.css',
         'css/category.css',
         'css/user.css',
+        'css/item.css',
+        'css/view.css',
     ];
     public $js = [];
     public $depends = [

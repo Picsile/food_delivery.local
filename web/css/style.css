@@ -5,11 +5,13 @@
    --border: rgba(0, 0, 0, 0.3);
    --red: rgba(255, 0, 0, 0.9);
    --accent: rgba(240, 124, 73, 1);
+   --accent-light: rgb(241, 222, 217);
 }
 
 body {
    background: linear-gradient(135deg, rgba(247, 247, 247, 1), rgba(245, 245, 245, 1) 100%);
    color: var(--base-text) !important;
+   margin: 0;
 }
 
 body::-webkit-scrollbar {
@@ -38,6 +40,8 @@ label,
 .btn,
 .alert {
    font-family: "Inter";
+   letter-spacing: 1px;
+   margin: 0;
 }
 
 .alert {

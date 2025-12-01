@@ -53,7 +53,8 @@ $config = [
     ],
     'modules' => [
         'client' => ['class' => 'app\modules\client\Module',],
-        'admin' => ['class' => 'app\modules\admin\Module',]
+        'admin' => ['class' => 'app\modules\admin\Module',],
+        'courier' => ['class' => 'app\modules\courier\Module',],
     ],
     'params' => $params,
 ];

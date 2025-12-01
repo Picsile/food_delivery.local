@@ -35,6 +35,7 @@ $this->title = 'Авторизация';
 
                 <div class="w-100 text-center pt-3" style="color:#999;">
                     You may login with <strong>q/q</strong> or <strong>admin/adminadmin</strong>.<br>
+                    You may login with <strong>c/cccccc</strong> or <strong>p/pppppp</strong>.<br>
                 </div>
 
                 <div class="decor-circle-pink"></div>

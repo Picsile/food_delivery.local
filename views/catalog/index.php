@@ -17,7 +17,7 @@ $this->title = 'Каталог';
 
 // Запрашиваем список избранных товаров
 $featuredProductIds = [];
-if (Yii::$app->user->identity->isClient) {
+if (Yii::$app->user->identity?->isClient) {
     $featuredProductIds = FeaturedProducts::getFeaturedProductsClient(Yii::$app->user->id);
 }
 ?>

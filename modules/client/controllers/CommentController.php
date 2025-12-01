@@ -4,12 +4,10 @@ namespace app\modules\client\controllers;
 
 use app\models\Comment;
 use app\models\Product;
-use app\modules\client\models\CommentSearch;
 use Yii;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
-use yii\helpers\VarDumper;
 
 /**
  * CommentController implements the CRUD actions for Comment model.
@@ -34,40 +32,8 @@ class CommentController extends Controller
         );
     }
 
-    /**
-     * Lists all Comment models.
-     *
-     * @return string
-     */
-    public function actionIndex()
-    {
-        $searchModel = new CommentSearch();
-        $dataProvider = $searchModel->search($this->request->queryParams);
-
-        return $this->render('index', [
-            'searchModel' => $searchModel,
-            'dataProvider' => $dataProvider,
-        ]);
-    }
-
-    /**
-     * Displays a single Comment model.
-     * @param int $id ID
-     * @return string
-     * @throws NotFoundHttpException if the model cannot be found
-     */
-    public function actionView($id)
-    {
-        return $this->render('view', [
-            'model' => $this->findModel($id),
-        ]);
-    }
-
-    /**
-     * Creates a new Comment model.
-     * If creation is successful, the browser will be redirected to the 'view' page.
-     * @return string|\yii\web\Response
-     */
+    
+    // Оставить отзыв на продукт после заказа
     public function actionCreate($product_id)
     {
         $product = Product::findOne(['id' => $product_id]);
@@ -79,7 +45,7 @@ class CommentController extends Controller
                 $model->user_id = Yii::$app->user->id;
 
                 if ($model->save()) {
-                    return $this->redirect(['view', 'id' => $model->id]);
+                    return $this->redirect(['/client/product/view', 'id' => $model->id]);
                 }
             }
         } else {
@@ -92,33 +58,7 @@ class CommentController extends Controller
         ]);
     }
 
-    /**
-     * Updates an existing Comment model.
-     * If update is successful, the browser will be redirected to the 'view' page.
-     * @param int $id ID
-     * @return string|\yii\web\Response
-     * @throws NotFoundHttpException if the model cannot be found
-     */
-    public function actionUpdate($id)
-    {
-        $model = $this->findModel($id);
-
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
-        }
-
-        return $this->render('update', [
-            'model' => $model,
-        ]);
-    }
-
-    /**
-     * Deletes an existing Comment model.
-     * If deletion is successful, the browser will be redirected to the 'index' page.
-     * @param int $id ID
-     * @return \yii\web\Response
-     * @throws NotFoundHttpException if the model cannot be found
-     */
+    // Удаление комментария
     public function actionDelete($id)
     {
         $this->findModel($id)->delete();

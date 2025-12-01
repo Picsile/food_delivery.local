@@ -1,0 +1,45 @@
+/* Order view */
+.order-view {
+   background-color: var(--light);
+}
+
+.order-view .btn svg {
+    transition: 0.4s;
+}
+
+.order-view .btn:hover svg {
+    transform: rotate(-30deg);
+}
+
+.order-view .client-info {
+   background: var(--accent-light);
+}
+
+@media (max-width: 390px) {
+   .order-view {
+      gap: 20px !important;
+      padding: 20px !important;
+      margin: 0 10px;
+   }
+   .order-view .content {
+      flex-direction: column;
+   }
+
+   .order-view .client-info {
+      width: auto !important;
+      padding: 20px !important;
+      margin-bottom: 20px;
+   }
+
+   .order-view .order-info-wrapper {
+      width: auto !important;
+   }
+
+   .order-view .order-info {
+      padding: 20px !important;
+   }
+
+   .order-view .btn-wrapper {
+      padding: 0 !important;
+   }
+}

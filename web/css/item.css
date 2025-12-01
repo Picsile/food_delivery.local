@@ -1,0 +1,33 @@
+/* Order item */
+.order-item {
+   gap: 28px;
+   background-color: var(--light);
+   padding: 26px;
+}
+
+.order-item .products-prewiew {
+   width: 22%;
+   background-color: var(--accent-light);
+}
+
+.order-item .btn svg {
+   transition: 0.4s;
+}
+
+.order-item .btn:hover svg {
+   transform: rotate(30deg);
+}
+
+@media (max-width: 390px) {
+   .order-item .products-prewiew {
+      display: none;
+   }
+
+   .order-item .title {
+    gap: 2px !important;
+   }
+
+   .order-item .btn svg {
+      display: none;
+   }
+}

@@ -91,4 +91,12 @@ class Comment extends \yii\db\ActiveRecord
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    public static function getCommentedProducts($user_id): array
+    {
+        return static::find()
+            ->select('product_id')
+            ->where(['user_id' => $user_id])
+            ->groupBy('product_id')
+            ->column();
+    }
 }

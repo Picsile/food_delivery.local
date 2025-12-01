@@ -1,6 +1,6 @@
 <?php
 
-use app\models\OrderItem;
+use app\models\Comment;
 use yii\bootstrap5\LinkPager;
 use yii\helpers\Html;
 use yii\widgets\DetailView;
@@ -13,6 +13,8 @@ $this->title = $model->id;
 $this->params['breadcrumbs'][] = ['label' => 'Orders', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 \yii\web\YiiAsset::register($this);
+
+$commentedProductIds = Comment::getCommentedProducts(Yii::$app->user->id);
 ?>
 <div class="order-view">
 
@@ -54,7 +56,9 @@ $this->params['breadcrumbs'][] = $this->title;
         ],
         'itemOptions' => ['class' => 'item'],
         'itemView' => 'order-item',
-        'order' => $model,
+        'viewParams' => [
+            'commentedProductIds' => $commentedProductIds,
+        ],
     ]) ?>
 
 </div>

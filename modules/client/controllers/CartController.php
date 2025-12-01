@@ -61,16 +61,10 @@ class CartController extends Controller
             'query' => CartItem::find()
                 ->where('cart_item.cart_id = cart.id')
                 ->innerJoin('cart', 'cart.user_id = ' . Yii::$app->user->id),
-            /*
+            
             'pagination' => [
-                'pageSize' => 50
+                'pageSize' => 10,
             ],
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC,
-                ]
-            ],
-            */
         ]);
 
         return $this->render('index', [
