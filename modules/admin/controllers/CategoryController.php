@@ -56,15 +56,8 @@ class CategoryController extends Controller
             'query' => Category::find(),
 
             'pagination' => [
-                'pageSize' => 10
+                'pageSize' => 10,
             ],
-            /*
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC,
-                ]
-            ],
-            */
         ]);
 
         return $this->render('index', [

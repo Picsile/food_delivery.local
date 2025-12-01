@@ -71,4 +71,8 @@ class FeaturedProducts extends \yii\db\ActiveRecord
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    public static function getFeaturedProductsClient($user_id): array
+    {
+        return static::find()->where(['user_id' => $user_id])->select('product_id')->column();
+    }
 }

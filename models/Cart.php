@@ -100,7 +100,7 @@ class Cart extends \yii\db\ActiveRecord
 
         $this->amount++;
         $this->sum += $item->product->cost;
-        $this->save();
+        return $this->save();
     }
 
     public function removeItem($product_id)
@@ -113,9 +113,9 @@ class Cart extends \yii\db\ActiveRecord
 
             $this->amount--;
             $this->sum -= $item->product->cost;
-            $this->save();
+            return $this->save();
         } else {
-            $this->delItem($product_id);
+            return $this->delItem($product_id);
         }
     }
 
@@ -127,7 +127,7 @@ class Cart extends \yii\db\ActiveRecord
         $this->sum -= $item->product->cost;
 
         $item->delete();
-        $this->save();
+        return $this->save();
     }
 
     public static function getCount(): int

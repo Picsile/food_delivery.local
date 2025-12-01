@@ -46,6 +46,10 @@ class FeaturedProductsSearch extends FeaturedProducts
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+
+            'pagination' => [
+                'pageSize' => 12
+            ],
         ]);
 
         $this->load($params, $formName);

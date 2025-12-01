@@ -26,13 +26,11 @@ use yii\web\IdentityInterface;
  * @property Comment[] $comments
  * @property Complaint[] $complaints
  * @property Delivery[] $deliveries
- * @property FavoriteProduct[] $favoriteProducts
  * @property FeaturedProducts[] $featuredProducts
  * @property Order[] $orders
  * @property Rating[] $ratings
  * @property Rating[] $ratings0
  * @property Role $role
- * @property UnlovedProduct[] $unlovedProducts
  */
 class User extends ActiveRecord implements IdentityInterface
 {
@@ -139,16 +137,6 @@ class User extends ActiveRecord implements IdentityInterface
     }
 
     /**
-     * Gets query for [[FavoriteProducts]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getFavoriteProducts()
-    {
-        return $this->hasMany(FavoriteProduct::class, ['user_id' => 'id']);
-    }
-
-    /**
      * Gets query for [[FeaturedProducts]].
      *
      * @return \yii\db\ActiveQuery
@@ -196,16 +184,6 @@ class User extends ActiveRecord implements IdentityInterface
     public function getRole()
     {
         return $this->hasOne(Role::class, ['id' => 'role_id']);
-    }
-
-    /**
-     * Gets query for [[UnlovedProducts]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getUnlovedProducts()
-    {
-        return $this->hasMany(UnlovedProduct::class, ['user_id' => 'id']);
     }
 
     public static function findIdentity($id)

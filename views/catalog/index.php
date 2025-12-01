@@ -1,5 +1,6 @@
 <?php
 
+use app\models\FeaturedProducts;
 use Symfony\Component\VarDumper\VarDumper;
 use yii\helpers\Html;
 use yii\web\JqueryAsset;
@@ -13,6 +14,12 @@ use yii\widgets\Pjax;
 
 $this->title = 'Каталог';
 // $this->params['breadcrumbs'][] = $this->title;
+
+// Запрашиваем список избранных товаров
+$featuredProductIds = [];
+if (Yii::$app->user->identity->isClient) {
+    $featuredProductIds = FeaturedProducts::getFeaturedProductsClient(Yii::$app->user->id);
+}
 ?>
 <div class="product-index">
     <div class="header-border"></div>
@@ -38,6 +45,7 @@ $this->title = 'Каталог';
             ],
             'itemOptions' => ['class' => 'item'],
             'itemView' => 'item',
+            'viewParams' => ['featuredProductIds' => $featuredProductIds],
         ]) ?>
     </div>
 

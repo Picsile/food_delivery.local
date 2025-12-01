@@ -48,6 +48,10 @@ class OrderSearch extends Order
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
+
+            'pagination' => [
+                'pageSize' => 8
+            ],
         ]);
 
         $this->load($params, $formName);

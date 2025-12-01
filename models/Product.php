@@ -23,11 +23,9 @@ use Yii;
  * @property CartItem[] $cartItems
  * @property Category $category
  * @property Comment[] $comments
- * @property FavoriteProduct[] $favoriteProducts
  * @property FeaturedProducts[] $featuredProducts
  * @property OrderItem[] $orderItems
  * @property ProductImage $productImage
- * @property UnlovedProduct[] $unlovedProducts
  */
 class Product extends \yii\db\ActiveRecord
 {
@@ -108,16 +106,6 @@ class Product extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[FavoriteProducts]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getFavoriteProducts()
-    {
-        return $this->hasMany(FavoriteProduct::class, ['product_id' => 'id']);
-    }
-
-    /**
      * Gets query for [[FeaturedProducts]].
      *
      * @return \yii\db\ActiveQuery
@@ -145,15 +133,5 @@ class Product extends \yii\db\ActiveRecord
     public function getProductImage()
     {
         return $this->hasOne(ProductImage::class, ['product_id' => 'id']);
-    }
-
-    /**
-     * Gets query for [[UnlovedProducts]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getUnlovedProducts()
-    {
-        return $this->hasMany(UnlovedProduct::class, ['product_id' => 'id']);
     }
 }

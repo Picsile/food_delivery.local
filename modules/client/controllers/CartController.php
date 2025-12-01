@@ -4,6 +4,7 @@ namespace app\modules\client\controllers;
 
 use app\models\Cart;
 use app\models\CartItem;
+use app\models\Order;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\web\Controller;
@@ -91,81 +92,32 @@ class CartController extends Controller
         ]);
     }
 
+    // Добавить товар в корзину
     public function actionAdd($product_id)
     {
         $model = Cart::findOne(['user_id' => Yii::$app->user->id]) ?? Cart::create();
-        $model->addItem($product_id);
-        return $this->asJson(true);
+        return $this->asJson($model->addItem($product_id));
     }
 
+    // Убрать товар из корзины
     public function actionRemove($product_id)
     {
         $model = Cart::findOne(['user_id' => Yii::$app->user->id]);
-        $model->removeItem($product_id);
-        return $this->asJson(true);
+        return $this->asJson($model->removeItem($product_id));
     }
 
+    // Удаление товара из корзины
     public function actionDel($product_id)
     {
         $model = Cart::findOne(['user_id' => Yii::$app->user->id]);
-        $model->delItem($product_id);
-        return $this->asJson(true);
+        return $this->asJson($model->delItem($product_id));
     }
 
-    /**
-     * Creates a new Cart model.
-     * If creation is successful, the browser will be redirected to the 'view' page.
-     * @return string|\yii\web\Response
-     */
-    public function actionCreate()
-    {
-        $model = new Cart();
-
-        if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
-            }
-        } else {
-            $model->loadDefaultValues();
-        }
-
-        return $this->render('create', [
-            'model' => $model,
-        ]);
-    }
-
-    /**
-     * Updates an existing Cart model.
-     * If update is successful, the browser will be redirected to the 'view' page.
-     * @param int $id ID
-     * @return string|\yii\web\Response
-     * @throws NotFoundHttpException if the model cannot be found
-     */
-    public function actionUpdate($id)
-    {
-        $model = $this->findModel($id);
-
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
-        }
-
-        return $this->render('update', [
-            'model' => $model,
-        ]);
-    }
-
-    /**
-     * Deletes an existing Cart model.
-     * If deletion is successful, the browser will be redirected to the 'index' page.
-     * @param int $id ID
-     * @return \yii\web\Response
-     * @throws NotFoundHttpException if the model cannot be found
-     */
+    // Удаление корзины
     public function actionDelete()
     {
         $model = Cart::findOne(['user_id' => Yii::$app->user->id]);
-        $model->delete();
-        return $this->asJson(true);
+        return $this->asJson($model->delete());
     }
 
     public function actionGetCount()

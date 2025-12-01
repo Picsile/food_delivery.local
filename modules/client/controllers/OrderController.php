@@ -4,10 +4,16 @@ namespace app\modules\client\controllers;
 
 use app\models\Cart;
 use app\models\Order;
+use app\models\OrderItem;
+use app\models\ProductSearch;
+use app\models\Status;
 use app\modules\client\models\OrderSearch;
+use Yii;
+use yii\data\ActiveDataProvider;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use yii\helpers\VarDumper;
 
 /**
  * OrderController implements the CRUD actions for Order model.
@@ -23,7 +29,7 @@ class OrderController extends Controller
             parent::behaviors(),
             [
                 'verbs' => [
-                    'class' => VerbFilter::className(),
+                    'class' => VerbFilter::class,
                     'actions' => [
                         'delete' => ['POST'],
                     ],
@@ -56,70 +62,67 @@ class OrderController extends Controller
      */
     public function actionView($id)
     {
+        $dataOrderItemsProvider = new ActiveDataProvider([
+            'query' => OrderItem::find()->where(['order_id' => $id]),
+
+            'pagination' => [
+                'pageSize' => 4
+            ],
+        ]);
+
         return $this->render('view', [
             'model' => $this->findModel($id),
+            'dataOrderItemsProvider' => $dataOrderItemsProvider,
         ]);
     }
 
-    /**
-     * Creates a new Order model.
-     * If creation is successful, the browser will be redirected to the 'view' page.
-     * @return string|\yii\web\Response
-     */
+    // Создание заказа
     public function actionCreate($cart_id)
     {
         $cart = Cart::findOne($cart_id);
 
-        if ($this->request->isPost) {
-            try {
-                $order = new Order();
-                if ($order->load($this->request->post())) {
-                    $order->addToOrder();
+        if ($cart->user_id != Yii::$app->user->id) {
+            return $this->redirect('/');
+        }
 
-                    return $this->redirect(['view', 'id' => $order->id]);
+        $model = new Order();
+
+        if ($this->request->isPost) {
+            if ($model->load($this->request->post())) {
+                Yii::debug($model->add_address);
+
+                if ($model->add_address) {
+                    $model->scenario = Order::SCENARIO_NEW_ADDRESS;
+                } else {
+                    $model->scenario = Order::SCENARIO_SELECT_ADDRESS;
                 }
-            } catch (\Throwable $th) {
-                $cart->delete();
+
+                if ($model->validate()) {
+                    $model->createOrder($cart_id);
+                    Yii::$app->session->setFlash('success', 'Заказ успешно создан!');
+                    return $this->redirect(['view', 'id' => $model->id]);
+                }
             }
         }
 
-        // return $this->render('create', [
-        //     'model' => $model,
-        // ]);
-    }
-
-    /**
-     * Updates an existing Order model.
-     * If update is successful, the browser will be redirected to the 'view' page.
-     * @param int $id ID
-     * @return string|\yii\web\Response
-     * @throws NotFoundHttpException if the model cannot be found
-     */
-    public function actionUpdate($id)
-    {
-        $model = $this->findModel($id);
-
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
-        }
-
-        return $this->render('update', [
+        return $this->render('create', [
             'model' => $model,
+            'cart' => $cart,
         ]);
     }
 
-    /**
-     * Deletes an existing Order model.
-     * If deletion is successful, the browser will be redirected to the 'index' page.
-     * @param int $id ID
-     * @return \yii\web\Response
-     * @throws NotFoundHttpException if the model cannot be found
-     */
-    public function actionDelete($id)
+    // Отмена заказа в статусе "Новый"
+    public function actionCancel($order_id)
     {
-        $this->findModel($id)->delete();
+        $model = $this->findModel($order_id);
 
-        return $this->redirect(['index']);
+        if ($model->status->alias == 'New') {
+            $model->status_id = Status::getStatusByAlias('Client_Cancel');
+            $model->save(false);
+            Yii::$app->session->setFlash('success', 'Вы отменили заказ');
+        }
+
+        $this->redirect('index');
     }
 
     /**

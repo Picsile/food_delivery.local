@@ -2,6 +2,7 @@
 
 namespace app\models;
 
+use Exception;
 use Yii;
 
 /**
@@ -29,7 +30,11 @@ use Yii;
  */
 class Order extends \yii\db\ActiveRecord
 {
+    const SCENARIO_SELECT_ADDRESS = 'select_address';
+    const SCENARIO_NEW_ADDRESS = 'new_adress';
 
+    public $add_address;
+    public $new_address;
 
     /**
      * {@inheritdoc}
@@ -45,16 +50,23 @@ class Order extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['user_id', 'address_id', 'phone', 'comment', 'pay_type_id', 'amount', 'sum', 'status_id'], 'required'],
+            [['phone', 'pay_type_id'], 'required'],
             [['user_id', 'address_id', 'pay_type_id', 'amount', 'status_id'], 'integer'],
             [['comment'], 'string'],
             [['sum'], 'number'],
             [['created_at'], 'safe'],
             [['phone'], 'string', 'max' => 255],
-            [['address_id'], 'exist', 'skipOnError' => true, 'targetClass' => Address::class, 'targetAttribute' => ['address_id' => 'id']],
+            ['phone', 'match', 'pattern' => '/^\+7\([\d]{3}\)\-[\d]{3}\-[\d]{2}\-[\d]{2}$/', 'message' => 'Номер телефона указан неверно.'],
             [['pay_type_id'], 'exist', 'skipOnError' => true, 'targetClass' => PayType::class, 'targetAttribute' => ['pay_type_id' => 'id']],
             [['status_id'], 'exist', 'skipOnError' => true, 'targetClass' => Status::class, 'targetAttribute' => ['status_id' => 'id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
+
+            [['address_id'], 'required', 'on' => self::SCENARIO_SELECT_ADDRESS],
+            [['address_id'], 'exist', 'skipOnError' => true, 'targetClass' => Address::class, 'targetAttribute' => ['address_id' => 'id'], 'on' => self::SCENARIO_SELECT_ADDRESS],
+
+            [['add_address'], 'boolean'],
+            [['new_address'], 'required', 'on' => self::SCENARIO_NEW_ADDRESS],
+            [['new_address'], 'string', 'max' => 255],
         ];
     }
 
@@ -66,14 +78,16 @@ class Order extends \yii\db\ActiveRecord
         return [
             'id' => 'ID',
             'user_id' => 'User ID',
-            'address_id' => 'Address ID',
-            'phone' => 'Phone',
-            'comment' => 'Comment',
-            'pay_type_id' => 'Pay Type ID',
-            'amount' => 'Amount',
-            'sum' => 'Sum',
-            'status_id' => 'Status ID',
-            'created_at' => 'Created At',
+            'address_id' => 'Адресс',
+            'add_address' => 'Добавить новый адресс',
+            'new_address' => 'Введите новый адресс',
+            'phone' => 'Номер телефона',
+            'comment' => 'Комментарий к заказу',
+            'pay_type_id' => 'Способ оплаты',
+            'amount' => 'Количество товаров',
+            'sum' => 'Сумма заказа',
+            'status_id' => 'Статус заказа',
+            'created_at' => 'Время создания заказа',
         ];
     }
 
@@ -157,15 +171,52 @@ class Order extends \yii\db\ActiveRecord
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
-    public static function createOrder($cart_id) : int {
+    public function createOrder($cart_id)
+    {
         $cart = Cart::findOne($cart_id);
 
-        try {
-                    $order = new static;
-            $order->user_id = Yii::$app->user->id;
-
-        } catch (\Throwable $th) {
+        if ($this->add_address && $this->new_address) {
+            $address = new Address();
+            $address->user_id = Yii::$app->user->id;
+            $address->address = $this->new_address;
+            $address->save();
+            $this->address_id = $address->id;
         }
-        return 
+
+        $this->user_id = Yii::$app->user->id;
+        $this->amount = $cart->amount;
+        $this->sum = $cart->sum;
+        $this->status_id = Status::getStatusByAlias('New');
+
+        if ($this->save()) {
+            if (!$this->createOrderItem($cart_id)) {
+                $cart->delete();
+            } else {
+                $cart->delete();
+            }
+        }
+    }
+
+    public function createOrderItem($cart_id)
+    {
+        $cart = Cart::findOne($cart_id);
+        try {
+            if ($cartItems = CartItem::find()->where(['cart_id' => $cart_id])->all()) {
+
+                foreach ($cartItems as $item) {
+                    $orderItem = new OrderItem();
+                    $orderItem->order_id = $this->id;
+                    $orderItem->load($item->attributes, '');
+                    $orderItem->save();
+                }
+            }
+            return true;
+        } catch (Exception $e) {
+            if (isset($order) && $order->id) {
+                $order->delete();
+            }
+            Yii::debug($e->getMessage());
+            return false;
+        }
     }
 }

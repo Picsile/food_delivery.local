@@ -36,15 +36,13 @@ $this->params['breadcrumbs'][] = $this->title;
         ])  ?>
 
         <?= Html::a('Очистить корзину', 'delete', ['class' => 'text-decoration-none btn cart-btn', 'data-pjax' => 0]) ?>
-        <?= Html::a('Сделать заказ', '/client/order/create', ['class' => 'text-decoration-none btn cart-btn', 'data-pjax' => 0]) ?>
+        <?= Html::a('Оформить заказ', ['/client/order/create', 'cart_id' => $cart->id], ['class' => 'btn btn-outline-primary']) ?>
 
     <?php else: ?>
         <div>
             Добавьте товары в корзину
         </div>
     <?php endif; ?>
-
-
 
     <?php Pjax::end(); ?>
 

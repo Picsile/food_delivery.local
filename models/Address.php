@@ -71,6 +71,10 @@ class Address extends \yii\db\ActiveRecord
 
     public static function getAddress(): array
     {
-        return static::find()->indexBy('id')->select('address')->column();
+        return static::find()
+            ->where(['user_id' => Yii::$app->user->id])
+            ->indexBy('id')
+            ->select('address')
+            ->column();
     }
 }

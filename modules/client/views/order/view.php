@@ -1,7 +1,10 @@
 <?php
 
+use app\models\OrderItem;
+use yii\bootstrap5\LinkPager;
 use yii\helpers\Html;
 use yii\widgets\DetailView;
+use yii\widgets\ListView;
 
 /** @var yii\web\View $this */
 /** @var app\models\Order $model */
@@ -36,9 +39,22 @@ $this->params['breadcrumbs'][] = $this->title;
             'phone',
             'amount',
             'sum',
-            'status_id',
+            [
+                'attribute' => 'status_id',
+                'value' => $model->status->title,
+            ],
             'created_at',
         ],
+    ]) ?>
+
+    <?= ListView::widget([
+        'dataProvider' => $dataOrderItemsProvider,
+        'pager' => [
+            'class' => LinkPager::class,
+        ],
+        'itemOptions' => ['class' => 'item'],
+        'itemView' => 'order-item',
+        'order' => $model,
     ]) ?>
 
 </div>

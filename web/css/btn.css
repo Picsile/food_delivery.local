@@ -48,7 +48,7 @@
    stroke: gray;
 }
 
-.btn-favorite {
+.btn-featured {
    position: absolute;
    top: 10px;
    right: 10px;
@@ -60,36 +60,41 @@
    padding: 4px;
    border: none !important;
 
-   background: rgba(255, 255, 255, 0.22);
+   background: rgba(255, 255, 255, 0.3);
    border-radius: 18px;
    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
    backdrop-filter: blur(4px);
    -webkit-backdrop-filter: blur(4px);
    border: 1px solid rgba(255, 255, 255, 0.1);
 
-   transition: 0.5s;
+   transition: 0.4s;
 }
 
-.btn-favorite svg {
+.btn-featured svg {
    fill: rgba(0, 0, 0, 0);
    stroke: rgba(0, 0, 0, 0.4);
-   transition: 0.5s;
+   transition: 0.4s;
 }
 
-.btn-favorite:hover {
-   background: rgba(255, 255, 255, 0.5);
+.btn-featured:hover {
+   background: rgba(255, 255, 255, 0.4);
 }
 
-.btn-favorite:hover svg {
+.btn-featured:hover svg {
    stroke: var(--base-text) !important;
 }
 
-.btn-favorite:active {
-   background: rgba(255, 255, 255, 0.5) !important;
+.btn-featured:active {
+   background: rgba(255, 255, 255, 0.3) !important;
    border: none !important;
 }
 
-.btn-favorite:active svg {
+.btn-featured:active svg {
+   fill: var(--accent);
+   stroke: rgba(0, 0, 0, 0) !important;
+}
+
+.btn-featured.featured-active svg {
    fill: var(--accent);
    stroke: rgba(0, 0, 0, 0) !important;
 }

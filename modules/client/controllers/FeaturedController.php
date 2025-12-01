@@ -4,6 +4,7 @@ namespace app\modules\client\controllers;
 
 use app\models\FeaturedProducts;
 use app\modules\client\models\FeaturedProductsSearch;
+use Yii;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -60,46 +61,21 @@ class FeaturedController extends Controller
         ]);
     }
 
-    /**
-     * Creates a new FeaturedProducts model.
-     * If creation is successful, the browser will be redirected to the 'view' page.
-     * @return string|\yii\web\Response
-     */
-    public function actionCreate()
+    // Добавить товар в избранное
+    public function actionAdd($product_id)
     {
         $model = new FeaturedProducts();
 
-        if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
-            }
-        } else {
-            $model->loadDefaultValues();
-        }
-
-        return $this->render('create', [
-            'model' => $model,
-        ]);
+        $model->product_id = $product_id;
+        $model->user_id = Yii::$app->user->id;
+        return $this->asJson($model->save());
     }
 
-    /**
-     * Updates an existing FeaturedProducts model.
-     * If update is successful, the browser will be redirected to the 'view' page.
-     * @param int $id ID
-     * @return string|\yii\web\Response
-     * @throws NotFoundHttpException if the model cannot be found
-     */
-    public function actionUpdate($id)
+    // Удалить товар из избранного
+    public function actionDel($product_id)
     {
-        $model = $this->findModel($id);
-
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
-        }
-
-        return $this->render('update', [
-            'model' => $model,
-        ]);
+        $model = FeaturedProducts::findOne(['product_id' => $product_id, 'user_id' => Yii::$app->user->id]);
+        return $this->asJson($model->delete());
     }
 
     /**

@@ -10,9 +10,11 @@ use Yii;
  * @property int $id
  * @property int $product_id
  * @property int $user_id
+ * @property int $grade_id
  * @property string $comment
  * @property string $created_at
  *
+ * @property Grade $grade
  * @property Product $product
  * @property User $user
  */
@@ -34,10 +36,11 @@ class Comment extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['product_id', 'user_id', 'comment'], 'required'],
-            [['product_id', 'user_id'], 'integer'],
+            [['product_id', 'user_id', 'grade_id', 'comment'], 'required'],
+            [['product_id', 'user_id', 'grade_id'], 'integer'],
             [['comment'], 'string'],
             [['created_at'], 'safe'],
+            [['grade_id'], 'exist', 'skipOnError' => true, 'targetClass' => Grade::class, 'targetAttribute' => ['grade_id' => 'id']],
             [['product_id'], 'exist', 'skipOnError' => true, 'targetClass' => Product::class, 'targetAttribute' => ['product_id' => 'id']],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
         ];
@@ -52,9 +55,20 @@ class Comment extends \yii\db\ActiveRecord
             'id' => 'ID',
             'product_id' => 'Product ID',
             'user_id' => 'User ID',
+            'grade_id' => 'Grade ID',
             'comment' => 'Comment',
             'created_at' => 'Created At',
         ];
+    }
+
+    /**
+     * Gets query for [[Grade]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getGrade()
+    {
+        return $this->hasOne(Grade::class, ['id' => 'grade_id']);
     }
 
     /**

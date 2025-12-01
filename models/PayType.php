@@ -56,4 +56,8 @@ class PayType extends \yii\db\ActiveRecord
         return $this->hasMany(Order::class, ['pay_type_id' => 'id']);
     }
 
+    public static function getPayTypes(): array
+    {
+        return static::find()->indexBy('id')->select('title')->column();
+    }
 }

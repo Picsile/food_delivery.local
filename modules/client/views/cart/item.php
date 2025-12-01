@@ -16,6 +16,5 @@ use yii\bootstrap5\Html;
             <div><?= $model->sum ?></div>
             <div><?= Html::a('🗑', ['del', 'product_id' => $model->product_id], ['class' => 'text-decoration-none  cart-btn', 'data-pjax' => 0]) ?></div>
         </div>
-
     </div>
 </div>

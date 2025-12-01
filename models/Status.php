@@ -58,6 +58,11 @@ class Status extends \yii\db\ActiveRecord
         return $this->hasMany(Order::class, ['status_id' => 'id']);
     }
 
+    public static function getStatusByAlias($alias): int
+    {
+        return static::findOne(['alias' => $alias])->id;
+    }
+
     public static function getStatuses(): array
     {
         return static::find()->indexBy('id')->select('title')->column();
