@@ -23,8 +23,30 @@ $isFeatured = isset($featuredProductIds) && in_array($model->id, $featuredProduc
         <?php endif; ?>
     </div>
 
-    <div class="item-title text-dark">
-        <span><?= $model->title ?></span>
+    <div class="d-flex align-items-center justify-content-between gap-3">
+
+        <div class="item-title text-dark">
+            <?= $model->title ?>
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <div class="d-flex align-items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-up-icon lucide-thumbs-up">
+                    <path d="M7 10v12" />
+                    <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
+                </svg>
+                0
+            </div>
+
+            <div class="d-flex align-items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-thumbs-down-icon lucide-thumbs-down">
+                    <path d="M17 14V2" />
+                    <path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z" />
+                </svg>
+                0
+            </div>
+        </div>
     </div>
 
     <div class="item-description">
@@ -34,7 +56,7 @@ $isFeatured = isset($featuredProductIds) && in_array($model->id, $featuredProduc
     </div>
 
     <div class="item-cost">
-        <span><?= $model->cost ?> ₽</span>
+        <span><?= substr($model->cost, 0, strpos($model->cost, '.')) ?> ₽</span>
     </div>
 
     <?php if (Yii::$app->user->identity?->isClient): ?>

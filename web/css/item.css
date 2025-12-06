@@ -63,11 +63,23 @@
 }
 
 .catalog-item .item-title {
+   display: block;
+   max-width: 100%;
+
+   overflow: hidden;
+   display: -webkit-box;
+   -webkit-box-orient: vertical;
+   -webkit-line-clamp: 1;
+
+   word-break: break-word;
+   overflow-wrap: break-word;
    font-size: 20px;
 }
 
 .catalog-item .item-description {
    overflow: hidden;
+   overflow-wrap: break-word;
+   word-wrap: break-word;
    display: -webkit-box;
    -webkit-box-orient: vertical;
    -webkit-line-clamp: 1;

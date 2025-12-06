@@ -66,7 +66,7 @@ class ProductImage extends \yii\db\ActiveRecord
         $this->photo = time() . '_' . $this->imageFile->baseName . '.' . $this->imageFile->extension;
 
         if ($this->validate()) {
-            $uploadPath = Yii::getAlias('@webroot/assets/img/product/');
+            $uploadPath = Yii::getAlias('@webroot/img/product/');
 
             $this->imageFile->saveAs($uploadPath . $this->photo);
             return true;
