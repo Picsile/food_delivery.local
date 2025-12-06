@@ -17,11 +17,11 @@ use yii\widgets\ActiveForm;
     ]); ?>
 
     <div class="d-flex gap-2">
-        <?= $form->field($model, 'category_id')->label(false)->dropDownList(Category::getCategories(), ['prompt' => 'Категория', 'class' => 'filter']) ?>
+        <?= $form->field($model, 'category_id')->label(false)->dropDownList(Category::getCategories(), ['prompt' => 'Категория', 'class' => 'filter d-flex align-items-center gap-2 text-decoration-none px-4 rounded-4']) ?>
 
-        <?= Html::submitButton('Поиск', ['class' => 'btn btn-primary filter']) ?>
+        <?= Html::submitButton('Поиск', ['class' => 'btn btn-primary filter d-flex align-items-center gap-2 text-decoration-none px-4 rounded-4']) ?>
 
-        <?= Html::a('Сбросить', '/catalog/', ['class' => 'btn btn-outline-secondary filter filter-reset']) ?>
+        <?= Html::a('Сбросить', 'index', ['class' => 'btn btn-outline-secondary filter filter-reset d-flex align-items-center gap-2 text-decoration-none px-4 rounded-4']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>

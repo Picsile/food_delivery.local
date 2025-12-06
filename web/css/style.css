@@ -1,32 +1,38 @@
 :root {
-   --light: rgb(248, 248, 248);
-   --text-black: rgba(0, 0, 0, 0.85);
-   --base-text: rgba(0, 0, 0, 0.7);
-   --border: rgba(0, 0, 0, 0.3);
-   --red: rgba(255, 0, 0, 0.9);
-   --accent: rgba(240, 124, 73, 1);
-   --accent-light: rgb(241, 222, 217);
+  --light: rgb(248, 248, 248);
+  --text-very-light: rgba(0, 0, 0, 0.1);
+  --text-light: rgba(0, 0, 0, 0.35);
+  --text-black: rgba(0, 0, 0, 0.85);
+  --base-text: rgba(0, 0, 0, 0.7);
+  --border: rgba(0, 0, 0, 0.3);
+  --red: rgba(255, 0, 0, 0.9);
+  --accent: rgba(240, 124, 73, 1);
+  --accent-light: rgb(241, 222, 217);
 }
 
 body {
-   background: linear-gradient(135deg, rgba(247, 247, 247, 1), rgba(245, 245, 245, 1) 100%);
-   color: var(--base-text) !important;
-   margin: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(247, 247, 247, 1),
+    rgba(245, 245, 245, 1) 100%
+  );
+  color: var(--base-text) !important;
+  margin: 0;
 }
 
 body::-webkit-scrollbar {
-   display: none;
+  display: none;
 }
 
 #main .container {
-   padding: 0 !important;
+  padding: 0 !important;
 }
 
 @font-face {
-   font-family: "Inter";
-   src: url("../assets/fonts/Inter.ttf") format("truetype");
-   font-style: normal;
-   font-weight: normal;
+  font-family: "Inter";
+  src: url("../fonts/Inter.ttf") format("truetype");
+  font-style: normal;
+  font-weight: normal;
 }
 
 h1,
@@ -39,31 +45,75 @@ span,
 label,
 .btn,
 .alert {
-   font-family: "Inter";
-   letter-spacing: 1px;
-   margin: 0;
+  font-family: "Inter";
+  letter-spacing: 1px;
+  margin: 0;
 }
 
 .alert {
-   position: fixed;
-   left: 50%;
-   font-size: 20px;
-   padding-left: 40px !important;
-   padding-right: 60px !important;
-   border: none !important;
-   border-radius: 20px;
-   transition: 0.4s !important;
-   transform: translate(-50%, -45px);
-   animation: alert 0.4s ease-out 1;
+  position: fixed;
+  left: 50%;
+  font-size: 20px;
+  padding-left: 40px !important;
+  padding-right: 60px !important;
+  border: none !important;
+  border-radius: 20px;
+  transition: 0.4s !important;
+  transform: translate(-50%, -45px);
+  animation: alert 0.4s ease-out 1;
+}
+
+/* Btn */
+.btn-accent {
+  background: linear-gradient(
+    135deg,
+    rgba(245, 154, 63, 1),
+    rgba(236, 95, 83, 1) 100%
+  );
+  color: white;
+  border: none !important;
+  transition: 0.4s;
+}
+
+.btn-accent:hover {
+  color: white;
+  fill: white;
+  box-shadow: 0px 0px 15px 0px var(--accent);
+}
+
+.btn-form {
+   height: 62px;
+   font-size: 22px;
+   margin-top: 22px;
+}
+
+.btn-stroke {
+   background-color: var(--light);
+   border: 1px solid var(--border) !important;
+   border-radius: 100px;
+}
+
+.btn-accent:active {
+   color: white;
+   fill: white !important;
+}
+
+.btn-side {
+   padding-top: 33px;
+}
+
+.btn-side button {
+   height: 48px;
+   border-radius: 12px;
 }
 
 @keyframes alert {
-   0% {
-      opacity: 0;
-      transform: translate(-50%, -120px);
-   }
-   100% {
-      opacity: 1;
-      transform: translate(-50%, -45px);
-   }
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -120px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -45px);
+  }
 }

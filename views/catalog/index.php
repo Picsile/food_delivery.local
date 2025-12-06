@@ -29,10 +29,10 @@ if (Yii::$app->user->identity?->isClient) {
         'enablePushState' => false,
     ]); ?>
 
-    <div class="d-flex justify-content-between gap-2">
+    <div class="filters-wrapper d-flex flex-row justify-content-between gap-2 max-w-100">
         <div class="d-flex gap-2">
-            <?= $dataProvider->sort->link('cost', ['class' => 'filter']) ?>
-            <?= $dataProvider->sort->link('title', ['class' => 'filter']) ?>
+            <?= $dataProvider->sort->link('cost', ['class' => 'filter d-flex align-items-center gap-2 text-decoration-none px-4 rounded-4']) ?>
+            <?= $dataProvider->sort->link('title', ['class' => 'filter d-flex align-items-center gap-2 text-decoration-none px-4 rounded-4']) ?>
         </div>
         <?= $this->render('_search', ['model' => $searchModel]); ?>
     </div>

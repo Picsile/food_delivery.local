@@ -1,7 +1,13 @@
 <?php
 
+use app\models\OrderItem;
+use app\models\User;
+use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
-use yii\widgets\DetailView;
+use yii\web\JqueryAsset;
+use yii\widgets\Pjax;
+
+\yii\web\YiiAsset::register($this);
 
 /** @var yii\web\View $this */
 /** @var app\models\Order $model */
@@ -9,20 +15,37 @@ use yii\widgets\DetailView;
 $this->title = 'Заказ №' . $model->id;
 // $this->params['breadcrumbs'][] = ['label' => 'Orders', 'url' => ['index']];
 // $this->params['breadcrumbs'][] = $this->title;
-\yii\web\YiiAsset::register($this);
+
+$OrderItems = OrderItem::find()->where(['order_id' => $model->id])->all();
+
+function renderItems($OrderItems): string
+{
+    $resHTML = '';
+    foreach ($OrderItems as $item) {
+        $resHTML .= '<div class="w-25">'
+            . '<div class="item-img rounded-4 mb-2" style="background-image: url(' . "'/img/product/" . $OrderItems[0]->product->productImage->photo . "');" . '">' . '</div>'
+            . '<div class="item-title"><span>' . $OrderItems[0]->product->title . '</span></div>'
+            . '<div class="item-cost d-flex gap-2"><span>' . $OrderItems[0]->amount . 'шт.</span>/<span>' . $OrderItems[0]->sum . '₽</span></div>'
+            . '</div>';
+    }
+    return $resHTML;
+}
 ?>
 <div>
     <div class="header-border"></div>
 
+    <?php Pjax::begin([
+        'id' => 'orders-pjax',
+    ]); ?>
     <div class="d-flex flex-column gap-5 order-view p-5 border rounded-5 shadow-sm">
 
         <!-- Header -->
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
 
             <div class="d-flex flex-wrap align-items-center gap-4">
-                <?= Html::a('<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-undo-icon lucide-undo"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg> Назад', ['index'], ['class' => 'btn btn-outline-dark d-flex align-items-center gap-3 fs-5 rounded-pill px-3']) ?>
+                <?= Html::a('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-move-left-icon lucide-move-left"><path d="M6 8L2 12L6 16"/><path d="M2 12H22"/></svg> Назад', ['index'], ['class' => 'btn-back btn btn-outline-dark d-flex align-items-center gap-4 fs-5 rounded-4 px-3']) ?>
 
-                <h3 class="text-dark"><?= Html::encode($this->title) ?>123515</h3>
+                <h3 class="text-dark"><?= Html::encode($this->title) ?></h3>
             </div>
 
             <div class="d-flex flex-wrap gap-2 align-items-center mt-2">
@@ -33,6 +56,10 @@ $this->title = 'Заказ №' . $model->id;
                     </svg> Заказ создан: </span>
                 <span class="fs-5 text-dark"><?= Yii::$app->formatter->asDatetime($model->created_at, 'php:H:i / d.m.Y ') ?></span>
             </div>
+        </div>
+
+        <div class="items d-flex gap-4">
+            <?= renderItems($OrderItems); ?>
         </div>
 
         <!-- Содержимое -->
@@ -118,7 +145,7 @@ $this->title = 'Заказ №' . $model->id;
 
             <div class="order-info-wrapper d-flex flex-column justify-content-between gap-4 w-50 ">
 
-                <div class="order-info d-flex flex-column gap-4 p-5">
+                <div class="order-info d-flex flex-column gap-4 p-5 pe-0">
                     <div class="d-flex gap-3">
                         <div>
                             <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin-icon lucide-map-pin">
@@ -173,11 +200,39 @@ $this->title = 'Заказ №' . $model->id;
                         </div>
                     </div>
                 </div>
-                <div class="btn-wrapper px-5">
-                    <?= Html::a('Заказ доставлен', ['index'], ['class' => 'btn btn-dark d-flex justify-content-center align-items-center gap-1 fs-5 py-2 rounded-pill']) ?>
+
+                <!-- Смена статуса -->
+                <div class="btn-wrapper ps-5">
+
+                    <?php if ($model->status->alias == 'Courier_assigned'): ?>
+
+                        <?= Html::a(
+                            '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send-to-back-icon lucide-send-to-back"><rect x="14" y="14" width="8" height="8" rx="2"/><rect x="2" y="2" width="8" height="8" rx="2"/><path d="M7 14v1a2 2 0 0 0 2 2h1"/><path d="M14 7h1a2 2 0 0 1 2 2v1"/></svg> Забрал заказ',
+                            ['change-status', 'id' => $model->id, 'alias' => 'Delivering'],
+                            [
+                                'class' => 'btn btn-dark btn-change-status btn-accent d-flex justify-content-center align-items-center gap-2 w-100 fs-5 rounded-4',
+                                'data-order-id' => $model->id,
+                                'data-status-alias' => 'Delivering',
+                            ],
+                        ) ?>
+
+                    <?php elseif ($model->status->alias == 'Delivering'): ?>
+
+                        <?= Html::a(
+                            '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-package-check-icon lucide-package-check"><path d="m16 16 2 2 4-4"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></svg> Заказ доставлен',
+                            ['change-status', 'id' => $model->id, 'alias' => 'Delivered'],
+                            [
+                                'class' => 'btn btn-dark btn-change-status btn-accent d-flex justify-content-center align-items-center gap-2 w-100 fs-5 rounded-4',
+                                'data-order-id' => $model->id,
+                                'data-status-alias' => 'Delivered',
+                            ],
+                        ) ?>
+
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
+        <?php Pjax::end(); ?>
+
     </div>
-</div>
-</div>
+    <?php $this->registerJsFile('js/order-admin.js', ['depends' => JqueryAsset::class]) ?>

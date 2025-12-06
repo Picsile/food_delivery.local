@@ -45,6 +45,7 @@ class OrderController extends Controller
      */
     public function actionIndex()
     {
+        
         $searchModel = new OrderSearch();
         $dataProvider = $searchModel->search($this->request->queryParams);
 

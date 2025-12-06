@@ -23,16 +23,14 @@ class AppAsset extends AssetBundle
     public $css = [
         'css/site.css',
         'css/style.css',
+        
         'css/header.css',
-        'css/form.css',
-        'css/btn.css',
-        'css/filters.css',
-        'css/catalog.css',
-        'css/product.css',
-        'css/category.css',
-        'css/user.css',
+
+        'css/index.css',
         'css/item.css',
         'css/view.css',
+
+        'css/form.css',
     ];
     public $js = [];
     public $depends = [

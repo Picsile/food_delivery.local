@@ -256,4 +256,20 @@ class User extends ActiveRecord implements IdentityInterface
     {
         return $this->role_id == '4';
     }
+
+    public static function getCouriers(): array
+    {
+        $couriersData = static::find()
+            ->select(['id', 'name', 'surname', 'patronymic'])
+            ->where(['role_id' => 4])
+            ->asArray()
+            ->all();
+
+        $couriers = [];
+        foreach ($couriersData as $courier) {
+            $couriers[$courier['id']] = $courier['name'] . ' ' . $courier['surname'] . ' ' . $courier['patronymic'];
+        }
+
+        return $couriers;
+    }
 }

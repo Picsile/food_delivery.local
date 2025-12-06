@@ -37,7 +37,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
     <header id="header">
         <?php
         NavBar::begin([
-            'brandLabel' => Html::img('/assets/img/static/logo.png', ['class' => 'logo']) . 'Delivery',
+            'brandLabel' => Html::img('/img/static/logo.png', ['class' => 'logo']) . 'Delivery',
             'brandUrl' => Yii::$app->homeUrl,
             'options' => ['class' => 'navbar-expand-md navbar-light fs-5 py-4']
         ]);
@@ -116,7 +116,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
                     . Html::beginForm(['/site/logout'])
                     . Html::submitButton(
                         '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out-icon lucide-log-out"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg> Выход',
-                        ['class' => 'nav-link']
+                        ['class' => 'nav-link btn']
                     )
                     . Html::endForm()
                     . '</li>'

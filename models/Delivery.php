@@ -31,7 +31,7 @@ class Delivery extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['courier_id'], 'required'],
+            [['courier_id'], 'required', 'message' => 'Выберите курьера для доставки'],
             [['courier_id'], 'integer'],
             [['order_id'], 'exist', 'skipOnError' => true, 'targetClass' => Order::class, 'targetAttribute' => ['order_id' => 'id']],
             [['courier_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['courier_id' => 'id']],
@@ -45,7 +45,7 @@ class Delivery extends \yii\db\ActiveRecord
     {
         return [
             'order_id' => 'Order ID',
-            'courier_id' => 'Courier ID',
+            'courier_id' => 'Сourier ID',
         ];
     }
 
@@ -68,5 +68,4 @@ class Delivery extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Order::class, ['id' => 'order_id']);
     }
-
 }

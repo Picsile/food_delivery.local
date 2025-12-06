@@ -1,6 +1,7 @@
 $(() => {
-   $("#cart-pjax").on("click", ".cart-btn", function (e) {
+   $("#cart-pjax").on("click", ".btn", function (e) {
       e.preventDefault();
+
       $.ajax({
          url: $(this).attr("href"),
          method: "POST",
