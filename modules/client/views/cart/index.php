@@ -23,7 +23,9 @@ $this->title = 'Корзина';
             <div class="d-flex justify-content-between align-items-center pb-3">
                 <div class="d-flex align-items-end gap-3">
                     <h3 class="order-title text-dark"><?= Html::encode($this->title) ?></h3>
-                    <span class="items-count"><?= $cart->amount ?> товаров</span>
+                    <?php if ($cart): ?>
+                        <span class="items-count"><?= $cart->amount ?> товаров</span>
+                    <?php endif; ?>
                 </div>
 
                 <!-- <?= Html::a('Очистить корзину', 'delete', ['class' => 'btn cart-btn', 'data-pjax' => 0]) ?> -->
@@ -45,7 +47,7 @@ $this->title = 'Корзина';
                 ])  ?>
 
             <?php else: ?>
-                <div>
+                <div class="d-flex justify-content-center align-items-center fs-5 p-4 border rounded-4">
                     Добавьте товары в корзину
                 </div>
             <?php endif; ?>
@@ -56,9 +58,9 @@ $this->title = 'Корзина';
         <div class="cart-buy d-flex flex-column gap-3 align-self-start w-25 h-auto p-4 border rounded-4 shadow-sm">
             <div class="d-flex justify-content-between fs-4 text-dark">
                 <span>Итого:</span>
-                <span><?= substr($cart->sum, 0, strpos($cart->sum, '.')); ?> ₽</span>
+                <span><?= $cart ? substr($cart->sum, 0, strpos($cart->sum, '.')) : '0'; ?> ₽</span>
             </div>
-            <?= Html::a('Оформить заказ', ['/client/order/create', 'cart_id' => $cart->id], ['class' => 'btn btn-accent d-flex align-items-center justify-content-center w-100 rounded-4']) ?>
+            <?= Html::a('Оформить заказ', ['/client/order/create', 'cart_id' => $cart?->id], ['class' => 'btn btn-accent d-flex align-items-center justify-content-center w-100 rounded-4 ' . ($cart ? '' : 'disabled')]) ?>
         </div>
     </div>
 

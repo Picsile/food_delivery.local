@@ -4,6 +4,9 @@
    background-position: center;
    background-size: cover;
    margin-bottom: 10px;
+   display: block;
+   cursor: pointer;
+   transition: 0.4s;
 }
 
 .btn-featured {
@@ -58,7 +61,7 @@
    stroke: rgba(0, 0, 0, 0) !important;
 }
 
-.catalog-item .item-img:hover .btn-featured {
+.catalog-item .img-wrapper:hover .btn-featured {
    opacity: 1;
 }
 
@@ -74,6 +77,14 @@
    word-break: break-word;
    overflow-wrap: break-word;
    font-size: 20px;
+}
+
+.catalog-item .item-title a {
+   transition: 0.4s;
+}
+
+.catalog-item .item-title:hover a {
+   color: var(--accent) !important;
 }
 
 .catalog-item .item-description {
@@ -95,7 +106,7 @@
 }
 
 .catalog-item .btn-add-item {
-   font-size: 15px;
+   font-size: 17px;
    padding: 10px 0;
 }
 
@@ -173,10 +184,6 @@
    fill: black;
 }
 
-.cart-item .btn-delete:active svg {
-   stroke: var(--red);
-}
-
 /* Product */
 .product-item {
    height: 180px;
@@ -226,11 +233,66 @@
    border: none;
 }
 
-.product-item .btn-delete:active svg {
-   stroke: var(--red);
+.product-item .btn-view {
+   margin-top: 1px;
 }
 
-.product-item .btn-view {
+/* Category */
+.category-item {
+   background-color: var(--light);
+}
+
+.category-item .btn-edit,
+.category-item .btn-delete {
+   min-height: auto !important;
+   width: 30px !important;
+   height: 30px !important;
+}
+
+.category-item .btn-edit svg,
+.category-item .btn-delete svg {
+   stroke: var(--text-light);
+   transition: 0.4s;
+}
+
+.category-item .btn-edit:hover svg,
+.category-item .btn-delete:hover svg {
+   stroke: var(--text-black);
+}
+
+.category-item .btn-edit:active,
+.category-item .btn-delete:active {
+   border: none;
+}
+
+/* User */
+.user-item {
+   background-color: var(--light);
+}
+
+.user-item .btn-view,
+.user-item .btn-delete {
+   min-height: auto !important;
+   border: none;
+}
+
+.user-item .btn-view svg,
+.user-item .btn-delete svg {
+   stroke: var(--text-light);
+   transition: 0.4s;
+}
+
+.user-item .btn-view:hover svg,
+.user-item .btn-delete:hover svg {
+   stroke: var(--text-black);
+}
+
+.user-item .btn-view:active,
+.user-item .btn-delete:active {
+   border: none;
+}
+
+.user-item .btn-view {
    margin-top: 1px;
 }
 
@@ -294,6 +356,11 @@
    border: none !important;
    border-radius: 100px;
    transition: 0.4s;
+}
+
+/* Общее */
+.btn-delete:hover svg {
+   stroke: var(--red) !important;
 }
 
 @media (max-width: 390px) {

@@ -17,7 +17,7 @@ $this->title = 'Авторизация';
 
         <div class="form-wrapper position-relative">
 
-            <div class="form form-login p-5 border">
+            <div class="form form-login p-5 border rounded-5 shadow-sm">
                 <h3 class="text-dark"><?= Html::encode($this->title) ?></h3>
 
                 <?php $form = ActiveForm::begin([

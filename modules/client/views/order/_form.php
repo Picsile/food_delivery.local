@@ -19,7 +19,7 @@ use yii\bootstrap5\ActiveForm;
 
     <?= $form->field($model, 'add_address')->checkbox() ?>
 
-    <?= $form->field($model, 'new_address', ['options' => ['class' => 'input-hidden disabled']])->textInput() ?>
+    <?= $form->field($model, 'new_address', ['options' => ['class' => 'input-hidden disabled mb-3']])->textInput() ?>
 
     <?= $form->field($model, 'comment')->textarea(['rows' => 6]) ?>
 
@@ -30,7 +30,7 @@ use yii\bootstrap5\ActiveForm;
     <?= $form->field($model, 'pay_type_id')->dropDownList(PayType::getPayTypes(), ['prompt' => 'Выберите способ оплаты']) ?>
 
     <div class="form-group">
-        <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
+        <?= Html::submitButton('Оформить заказ', ['class' => 'btn btn-form btn-accent w-100 fs-5 rounded-4']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>

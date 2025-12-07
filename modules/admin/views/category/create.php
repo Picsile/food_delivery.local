@@ -10,9 +10,11 @@ $this->title = 'Добавление новой категории';
 // $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="category-create">
+
     <div class="d-flex justify-content-center w-100">
+        
         <div class="form-wrapper">
-            <div class="form form-create-category">
+            <div class="form form-create-category border rounded-5 shadow-sm">
                 <h3><?= Html::encode($this->title) ?></h3>
 
                 <?= $this->render('_form', [

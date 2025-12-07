@@ -13,7 +13,8 @@ $this->title = 'Регистрация';
 <div class="d-flex justify-content-center w-100">
 
     <div class="position-relative form-wrapper">
-        <div class="form form-register p-5 border">
+        
+        <div class="form form-register p-5 border rounded-5 shadow-sm">
             <h3><?= Html::encode($this->title) ?></h3>
 
             <?php $form = ActiveForm::begin(['id' => 'contact-form']); ?>
@@ -38,7 +39,7 @@ $this->title = 'Регистрация';
 
             <?= $form->field($model, 'rules')->checkbox() ?>
 
-            <?= Html::submitButton('Зарегистрироваться', ['class' => 'btn btn-form btn-accent btn-info w-100 text-light', 'name' => 'contact-button']) ?>
+            <?= Html::submitButton('Зарегистрироваться', ['class' => 'btn btn-form btn-accent btn-info w-100 text-light rounded-4', 'name' => 'contact-button']) ?>
 
             <?php ActiveForm::end(); ?>
         </div>

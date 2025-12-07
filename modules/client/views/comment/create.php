@@ -11,12 +11,16 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="comment-create">
 
-    <h3><?= Html::encode($this->title) ?></h3>
+    <div class="d-flex justify-content-center w-100">
 
-    <?= $product->title ?>
+        <div class="form-wrapper w-50">
+            <div class="form form-create-category w-100 border rounded-5 shadow-sm">
+                <h3><?= Html::encode($this->title) ?></h3>
 
-    <?= $this->render('_form', [
-        'model' => $model,
-    ]) ?>
-
+                <?= $this->render('_form', [
+                    'model' => $model,
+                ]) ?>
+            </div>
+        </div>
+    </div>
 </div>

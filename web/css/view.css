@@ -1,3 +1,56 @@
+/* Product */
+.product-view .photo {
+   position: relative;
+   aspect-ratio: 4/5;
+   min-width: 40%;
+   background-position: center;
+   background-size: contain;
+}
+
+.cost {
+   position: absolute;
+   top: 85%;
+   left: 100%;
+
+   background: rgba(255, 255, 255, 0.5);
+   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+   backdrop-filter: blur(4px);
+   -webkit-backdrop-filter: blur(4px);
+   border: 1px solid rgba(255, 255, 255, 0.1);
+
+   font-size: 32px;
+   font-weight: 300;
+   color: rgba(245, 154, 63, 1) !important;
+   transform: translateX(-80%);
+}
+
+.circle-wrapper {
+   position: relative;
+   width: 80px;
+   height: 80px;
+   background: conic-gradient(#0d6efd var(--progress), #e9ecef 0deg);
+   transform: rotate(-180deg);
+}
+
+.circle {
+   min-width: 70px;
+   height: 70px;
+   font-size: 18px;
+   font-weight: 600;
+   background-color: var(--light);
+   transform: rotate(180deg);
+}
+
+/* анимация */
+@keyframes spin {
+   from {
+      transform: rotate(0deg);
+   }
+   to {
+      transform: rotate(360deg);
+   }
+}
+
 /* Order view */
 .order-view {
    background-color: var(--light);

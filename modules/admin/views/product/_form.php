@@ -38,7 +38,7 @@ use yii\bootstrap5\ActiveForm;
     <?= $form->field($model, 'amount')->textInput() ?>
 
     <div class="form-group">
-        <?= Html::submitButton('Добавить', ['class' => 'btn btn-success']) ?>
+        <?= Html::submitButton('Добавить', ['class' => 'btn btn-form btn-accent w-100 fs-5 rounded-4']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>

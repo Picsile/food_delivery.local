@@ -16,7 +16,7 @@ use yii\bootstrap5\ActiveForm;
         <?= $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
 
         <div class="btn-side">
-            <?= Html::submitButton('Сохранить', ['class' => 'btn btn-accent']) ?>
+            <?= Html::submitButton('Сохранить', ['class' => 'btn btn-accent px-4']) ?>
         </div>
     </div>
 

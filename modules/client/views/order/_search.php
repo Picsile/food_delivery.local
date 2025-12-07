@@ -15,18 +15,15 @@ use yii\widgets\ActiveForm;
     <?php $form = ActiveForm::begin([
         'action' => ['index'],
         'method' => 'get',
-        'options' => [
-            'data-pjax' => 1
-        ],
     ]); ?>
 
     <div class="d-flex gap-2">
-        <?= $form->field($model, 'address_id')->label(false)->dropDownList(Address::getAddress(), ['prompt' => 'Адресс', 'class' => 'filter']) ?>
-        <?= $form->field($model, 'address_id')->label(false)->dropDownList(Status::getStatuses(), ['prompt' => 'Статус', 'class' => 'filter']) ?>
+        <?= $form->field($model, 'address_id')->label(false)->dropDownList(Address::getAddress(), ['prompt' => 'Адресс', 'class' => 'filter d-flex align-items-center gap-2 text-decoration-none px-4 rounded-4']) ?>
+        <?= $form->field($model, 'status_id')->label(false)->dropDownList(Status::getStatuses(), ['prompt' => 'Статус', 'class' => 'filter d-flex align-items-center gap-2 text-decoration-none px-4 rounded-4']) ?>
 
-        <?= Html::submitButton('Поиск', ['class' => 'btn btn-primary filter']) ?>
+        <?= Html::submitButton('Поиск', ['class' => 'btn btn-primary filter d-flex align-items-center gap-2 text-decoration-none px-4 rounded-4']) ?>
 
-        <?= Html::a('Сбросить', 'index', ['class' => 'btn btn-outline-secondary filter filter-reset']) ?>
+        <?= Html::a('Сбросить', 'index', ['class' => 'btn btn-outline-secondary filter filter-reset d-flex align-items-center gap-2 text-decoration-none px-4 rounded-4']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>
