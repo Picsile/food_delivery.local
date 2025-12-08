@@ -8,7 +8,7 @@ use yii\bootstrap5\Html;
 $OrderItems = OrderItem::find()->where(['order_id' => $model->id])->all();
 ?>
 
-<div class="order-item d-flex border rounded-5 my-3 shadow-sm <?= $model->status->alias == 'Delivered' ? 'opacity-75' : '' ?>">
+<div class="order-item d-flex border rounded-5 my-3 shadow-sm">
 
     <?php if (count($OrderItems) > 1): ?>
 

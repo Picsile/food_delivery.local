@@ -1,13 +1,37 @@
 /* Product */
-.product-view .photo {
-   position: relative;
-   aspect-ratio: 4/5;
-   min-width: 40%;
-   background-position: center;
-   background-size: contain;
+.product-view {
+   background-color: var(--light);
 }
 
-.cost {
+.product-comments {
+   background-color: var(--light);
+}
+
+.product-view .photo {
+   position: relative;
+   aspect-ratio: 3/4;
+   width: 140%;
+   background-position: center;
+   background-size: cover;
+   background-repeat: no-repeat;
+   background-color: var(--text-very-light);
+}
+
+.product-view .btn-back {
+   text-decoration: none;
+   width: fit-content;
+   color: var(--base-text);
+}
+
+.product-view .btn-back svg {
+   transition: 0.4s;
+}
+
+.product-view .btn-back:hover svg {
+   transform: translateX(-10px);
+}
+
+.product-view  .cost {
    position: absolute;
    top: 85%;
    left: 100%;
@@ -20,6 +44,8 @@
 
    font-size: 32px;
    font-weight: 300;
+
+   padding: 20px 30px;
    color: rgba(245, 154, 63, 1) !important;
    transform: translateX(-80%);
 }
@@ -41,16 +67,6 @@
    transform: rotate(180deg);
 }
 
-/* анимация */
-@keyframes spin {
-   from {
-      transform: rotate(0deg);
-   }
-   to {
-      transform: rotate(360deg);
-   }
-}
-
 /* Order view */
 .order-view {
    background-color: var(--light);
@@ -63,6 +79,16 @@
 
 .order-view .btn-back:hover svg {
    transform: translateX(-5px);
+}
+
+.order-view .items {
+   width: 100%;
+   overflow-x: auto;
+}
+
+.order-view .item {
+   width: 25%;
+   flex: 0 0 25%;
 }
 
 .order-view .items .item-img {
@@ -109,6 +135,16 @@
       padding: 20px !important;
       margin: 0 10px;
    }
+
+   .order-view .item {
+      width: 50%;
+      flex: 0 0 50%;
+   }
+
+   .order-view .item svg {
+      display: none;
+   }
+
    .order-view .content {
       flex-direction: column;
    }

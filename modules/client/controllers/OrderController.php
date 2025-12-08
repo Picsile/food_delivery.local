@@ -5,6 +5,7 @@ namespace app\modules\client\controllers;
 use app\models\Cart;
 use app\models\Order;
 use app\models\OrderItem;
+use app\models\Comment;
 use app\models\ProductSearch;
 use app\models\Status;
 use app\modules\client\models\OrderSearch;
@@ -45,7 +46,7 @@ class OrderController extends Controller
      */
     public function actionIndex()
     {
-        
+
         $searchModel = new OrderSearch();
         $dataProvider = $searchModel->search($this->request->queryParams);
 
@@ -71,9 +72,12 @@ class OrderController extends Controller
             ],
         ]);
 
+        $commentedProductIds = Yii::$app->user->id ? Comment::getCommentedProducts(Yii::$app->user->id) : [];
+
         return $this->render('view', [
             'model' => $this->findModel($id),
             'dataOrderItemsProvider' => $dataOrderItemsProvider,
+            'commentedProductIds' => $commentedProductIds,
         ]);
     }
 

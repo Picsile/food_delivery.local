@@ -34,12 +34,12 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
 <body class="d-flex flex-column h-100">
     <?php $this->beginBody() ?>
 
-    <header id="header">
+    <header id="header" class="border-bottom shadow-sm">
         <?php
         NavBar::begin([
             'brandLabel' => Html::img('/img/static/logo.png', ['class' => 'logo']) . 'Delivery',
             'brandUrl' => Yii::$app->homeUrl,
-            'options' => ['class' => 'navbar-expand-md navbar-light fs-5 py-4']
+            'options' => ['class' => 'navbar-expand-md navbar-light fs-5 py-3']
         ]);
 
         // Центральная панель новигации
@@ -126,7 +126,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
         ?>
     </header>
 
-    <main id="main" class="flex-shrink-0" role="main">
+    <main id="main" class="flex-shrink-0 mb-3" role="main">
         <div class="container">
             <?php if (!empty($this->params['breadcrumbs'])): ?>
                 <?= Breadcrumbs::widget(['links' => $this->params['breadcrumbs']]) ?>

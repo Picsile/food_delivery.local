@@ -55,8 +55,8 @@ class Comment extends \yii\db\ActiveRecord
             'id' => 'ID',
             'product_id' => 'Product ID',
             'user_id' => 'User ID',
-            'grade_id' => 'Grade ID',
-            'comment' => 'Comment',
+            'grade_id' => 'Оценка',
+            'comment' => 'Комментарий',
             'created_at' => 'Created At',
         ];
     }

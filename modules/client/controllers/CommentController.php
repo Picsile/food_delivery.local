@@ -45,7 +45,7 @@ class CommentController extends Controller
                 $model->user_id = Yii::$app->user->id;
 
                 if ($model->save()) {
-                    return $this->redirect(['/client/product/view', 'id' => $model->id]);
+                    return $this->redirect(['/catalog/view', 'id' => $product->id]);
                 }
             }
         } else {

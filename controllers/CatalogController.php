@@ -3,6 +3,7 @@
 namespace app\controllers;
 
 use app\models\Product;
+use app\models\Comment;
 use app\models\ProductSearch;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
@@ -55,8 +56,17 @@ class CatalogController extends Controller
      */
     public function actionView($id)
     {
+        $product = $this->findModel($id);
+        $comments = Comment::find()
+            ->where(['product_id' => $id])
+            ->orderBy(['created_at' => SORT_DESC])
+            ->all();
+        $commentModel = new Comment();
+
         return $this->render('view', [
-            'model' => $this->findModel($id),
+            'model' => $product,
+            'comments' => $comments,
+            'commentModel' => $commentModel,
         ]);
     }
 

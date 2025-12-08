@@ -92,6 +92,8 @@ class Cart extends \yii\db\ActiveRecord
             $item->cart_id = $this->id;
             $item->product_id = $product_id;
             $item->cost = $item->product->cost;
+            $item->amount = 0;
+            $item->sum = 0;
         }
 
         $item->amount++;
@@ -105,7 +107,7 @@ class Cart extends \yii\db\ActiveRecord
 
     public function removeItem($product_id)
     {
-        $item = CartItem::findOne(['product_id' => $product_id]);
+        $item = CartItem::findOne(['cart_id' => $this->id, 'product_id' => $product_id]);
         if ($item->amount > 1) {
             $item->amount--;
             $item->sum -= $item->cost;
@@ -121,10 +123,10 @@ class Cart extends \yii\db\ActiveRecord
 
     public function delItem($product_id)
     {
-        $item = CartItem::findOne(['product_id' => $product_id]);
+        $item = CartItem::findOne(['cart_id' => $this->id, 'product_id' => $product_id]);
 
         $this->amount -= $item->amount;
-        $this->sum -= $item->product->cost;
+        $this->sum -= $item->sum;
 
         $item->delete();
         return $this->save();

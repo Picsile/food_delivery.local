@@ -1,13 +1,13 @@
 $(() => {
-   $(".like").on("click", function () {
+   $(".btn-grade-like").on("click", function () {
       $(this).addClass("active");
-      $(".dislike").removeClass("active");
+      $(".btn-grade-dislike").removeClass("active");
       $("#comment-grade_id").val(1);
    });
 
-   $(".dislike").on("click", function () {
+   $(".btn-grade-dislike").on("click", function () {
       $(this).addClass("active");
-      $(".like").removeClass("active");
+      $(".btn-grade-like").removeClass("active");
       $("#comment-grade_id").val(2);
    });
 });

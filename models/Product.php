@@ -134,4 +134,18 @@ class Product extends \yii\db\ActiveRecord
     {
         return $this->hasOne(ProductImage::class, ['product_id' => 'id']);
     }
+
+    public function getLikesCount(): int
+    {
+        return (int)$this->getComments()
+            ->andWhere(['grade_id' => 1])
+            ->count();
+    }
+
+    public function getDislikesCount(): int
+    {
+        return (int)$this->getComments()
+            ->andWhere(['grade_id' => 2])
+            ->count();
+    }
 }
