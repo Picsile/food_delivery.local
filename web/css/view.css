@@ -31,22 +31,19 @@
    transform: translateX(-10px);
 }
 
-.product-view  .cost {
+.product-view .cost {
    position: absolute;
    top: 85%;
    left: 100%;
 
-   background: rgba(255, 255, 255, 0.5);
-   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-   backdrop-filter: blur(4px);
-   -webkit-backdrop-filter: blur(4px);
-   border: 1px solid rgba(255, 255, 255, 0.1);
+   background-color: var(--light);
 
    font-size: 32px;
    font-weight: 300;
+   color: rgba(245, 154, 63, 1) !important;
 
    padding: 20px 30px;
-   color: rgba(245, 154, 63, 1) !important;
+   border: 3px solid var(--accent) !important;
    transform: translateX(-80%);
 }
 
@@ -126,6 +123,89 @@
    border: none !important;
    border-radius: 100px;
    transition: 0.4s;
+}
+
+.order-view .btn-complaint {
+   height: 50px;
+}
+
+/* Courier Rating Section */
+.courier-rating-section {
+   background-color: var(--light);
+   padding: 2rem;
+   border: 1px solid #dee2e6;
+   border-radius: 1.5rem;
+   box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.courier-content {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: space-between;
+   align-items: flex-end;
+   gap: 1.5rem;
+}
+
+.courier-info {
+   display: flex;
+   flex-direction: column;
+   gap: 1rem;
+   flex: 0 0 auto;
+}
+
+.courier-avatar {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   width: 60px;
+   height: 60px;
+   border-radius: 50%;
+   background: var(--accent);
+   color: white;
+   font-size: 24px;
+   font-weight: 600;
+}
+
+.courier-rating-star {
+   color: var(--accent);
+}
+
+.rating-wrapper {
+   display: flex;
+   flex-direction: column;
+}
+
+.complaint-wrapper {
+   display: flex;
+   align-items: flex-end;
+}
+
+.rating-message {
+   display: none;
+   margin-top: 0.5rem;
+   font-size: 1rem;
+}
+
+.rating-message-success {
+   color: #198754;
+}
+
+.rating-message-error {
+   color: #dc3545;
+}
+
+.btn-complaint {
+   height: 50px;
+   padding-left: 1.5rem;
+   padding-right: 1.5rem;
+}
+
+.fit-content {
+   width: fit-content;
+}
+
+.comments {
+   background-color: var(--light) !important;
 }
 
 @media (max-width: 390px) {

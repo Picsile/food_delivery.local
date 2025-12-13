@@ -14,6 +14,18 @@ use yii\widgets\Pjax;
 
 $this->title = 'Заказы';
 // $this->params['breadcrumbs'][] = $this->title;
+
+function renderImgPreview($OrderItems): string
+{
+    $resHTML = '';
+    foreach ($OrderItems as $item) {
+        $resHTML .=
+            '<div class="carousel-item ' . (!$resHTML ? 'active' : '') . ' h-100">
+            <img src="/img/product/' . $item->product->productImage->photo . '" class="d-block" alt="...">
+        </div>';
+    }
+    return $resHTML;
+}
 ?>
 <div class="order-index">
 

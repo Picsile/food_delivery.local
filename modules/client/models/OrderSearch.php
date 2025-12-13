@@ -5,6 +5,7 @@ namespace app\modules\client\models;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use app\models\Order;
+use Yii;
 
 /**
  * OrderSearch represents the model behind the search form of `app\models\Order`.
@@ -18,7 +19,7 @@ class OrderSearch extends Order
     {
         return [
             [['id', 'user_id', 'address_id', 'amount', 'status_id'], 'integer'],
-            [['comment', 'phone', 'created_at'], 'safe'],
+            [['comment', 'phone', 'created_at', 'order_id'], 'safe'],
             [['sum'], 'number'],
         ];
     }
@@ -42,7 +43,7 @@ class OrderSearch extends Order
      */
     public function search($params, $formName = null)
     {
-        $query = Order::find();
+        $query = Order::find()->where(['user_id' => Yii::$app->user->id]);
 
         // add conditions that should always apply here
 

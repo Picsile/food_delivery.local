@@ -38,7 +38,7 @@ $(() => {
          },
          success(data) {
             if (data) {
-               $.pjax.reload({ container: "#orders-pjax", timeout: 0 });
+               $.pjax.reload("#orders-pjax");
             }
          },
       });

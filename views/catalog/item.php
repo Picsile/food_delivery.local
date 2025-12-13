@@ -34,7 +34,7 @@ $dislikes = $model->dislikesCount;
         </div>
     </div>
 
-    <div class="d-flex align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center justify-content-between gap-3 mb-1">
 
         <div class="item-title text-dark">
             <?= Html::a(Html::encode($model->title), ['/catalog/view', 'id' => $model->id], [
@@ -66,7 +66,7 @@ $dislikes = $model->dislikesCount;
         <?php endif; ?>
     </div>
 
-    <div class="item-description">
+    <div class="item-description mb-2">
         <span>
             <?= $model->description ?>
         </span>

@@ -1,0 +1,95 @@
+:root {
+    --gl-star-color: var(--accent, #f07c49);
+    --gl-star-color-inactive: #d6d9e1;
+    --gl-star-empty: "\2606";
+    --gl-star-full: "\2605";
+    --gl-star-size: 28px;
+    --gl-tooltip-background: rgba(17,17,17, .9);
+    --gl-tooltip-border-radius: 4px;
+    --gl-tooltip-color: #fff;
+    --gl-tooltip-font-size: 0.875rem;
+    --gl-tooltip-font-weight: 400;
+    --gl-tooltip-line-height: 1;
+    --gl-tooltip-margin: 12px;
+    --gl-tooltip-padding: .5em 1em;
+}
+
+.gl-sr-only {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+}
+
+.gl-star-rating {
+    display: inline-flex;
+    position: relative;
+    vertical-align: middle;
+}
+
+.gl-star-rating--tooltip {
+    background: var(--gl-tooltip-background);
+    border-radius: var(--gl-tooltip-border-radius);
+    color: var(--gl-tooltip-color);
+    font-size: var(--gl-tooltip-font-size);
+    font-weight: var(--gl-tooltip-font-weight);
+    left: 50%;
+    line-height: var(--gl-tooltip-line-height);
+    margin-top: calc(var(--gl-tooltip-margin) * -1);
+    opacity: 0;
+    padding: var(--gl-tooltip-padding);
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    transition: opacity 0.2s ease, margin-top 0.2s ease;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.gl-star-rating:hover .gl-star-rating--tooltip {
+    margin-top: calc(var(--gl-tooltip-margin) * -2);
+    opacity: 1;
+}
+
+.gl-star-rating--stars {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.gl-star-rating--stars > span {
+    cursor: pointer;
+    display: inline-block;
+    font-size: var(--gl-star-size);
+    line-height: 1;
+    transition: all 0.15s ease;
+    position: relative;
+}
+
+.gl-star-rating--stars > span::before {
+    content: "★";
+    color: var(--gl-star-color-inactive);
+    -webkit-text-stroke: 1px #c5c9d4;
+}
+
+.gl-star-rating--stars > span:hover::before,
+.gl-star-rating--stars > span.gl-active::before {
+    color: var(--gl-star-color);
+    -webkit-text-stroke: 0;
+    transform: scale(1.1);
+}
+
+.gl-star-rating--stars > span.gl-selected::before {
+    color: var(--gl-star-color);
+    -webkit-text-stroke: 0;
+}
+
+.gl-star-rating--stars > span:focus {
+    outline: none;
+}
+
+

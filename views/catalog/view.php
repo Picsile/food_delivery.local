@@ -2,7 +2,6 @@
 
 use yii\helpers\Html;
 use yii\web\JqueryAsset;
-use yii\widgets\DetailView;
 
 \yii\web\YiiAsset::register($this);
 
@@ -79,9 +78,11 @@ $this->title = $model->title;
                 </div>
 
                 <?php if (Yii::$app->user->identity?->isClient): ?>
-                    <?= Html::a('<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart-icon lucide-shopping-cart"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> Заказать', 
-                    ['/client/cart/add', 'product_id' => $model->id], 
-                    ['class' => 'btn btn-accent btn-add-item d-flex justify-content-center align-items-center gap-2 fs-5 py-3 rounded-4', 'data-pjax' => 0]) ?>
+                    <?= Html::a(
+                        '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shopping-cart-icon lucide-shopping-cart"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg> Заказать',
+                        ['/client/cart/add', 'product_id' => $model->id],
+                        ['class' => 'btn btn-accent btn-add-item d-flex justify-content-center align-items-center gap-2 fs-5 py-3 rounded-4', 'data-pjax' => 0]
+                    ) ?>
                 <?php endif; ?>
             </div>
 
@@ -130,7 +131,7 @@ $totalComments = count($comments ?? []);
 ?>
 
 <div class="mt-5">
-    <div class="border rounded-5 shadow-sm p-5 d-flex flex-column gap-4">
+    <div class="comments border rounded-5 shadow-sm p-5 d-flex flex-column gap-4">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
             <div class="d-flex flex-wrap align-items-center gap-3">
                 <h4 class="text-dark mb-0">Комментарии</h4>

@@ -11,6 +11,8 @@ $(() => {
                   url: "/client/cart/get-cart-data",
                   method: "POST",
                   success(cartData) {
+                     console.log(1);
+                     
                      if (cartData.amount > 0) {
                         $("#cart-count").removeClass("d-none");
                         $("#cart-count").html(cartData.amount);

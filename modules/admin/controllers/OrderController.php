@@ -76,7 +76,6 @@ class OrderController extends Controller
         if (Yii::$app->request->isPost) {
             
             $model = $this->findModel(Yii::$app->request->post('id'));
-
             $model->status_id = Status::getStatusByAlias(Yii::$app->request->post('alias'));
             return $this->asJson($model->save());
         }

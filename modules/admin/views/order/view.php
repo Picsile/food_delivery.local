@@ -219,7 +219,7 @@ function renderItems($OrderItems): string
 
                             <?= Html::a(
                                 '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> Отменить',
-                                ['change-status', 'id' => $model->id, 'alias' => 'Collected'],
+                                ['change-status', 'id' => $model->id, 'alias' => 'Cancel'],
                                 [
                                     'class' => 'btn btn-outline-danger btn-change-status d-flex justify-content-center align-items-center gap-1 w-100 fs-5 rounded-4',
                                     'data-order-id' => $model->id,

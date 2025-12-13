@@ -4,10 +4,12 @@ use app\models\OrderItem;
 use app\models\User;
 use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
-use yii\web\JqueryAsset;
 use yii\widgets\Pjax;
 
 \yii\web\YiiAsset::register($this);
+$this->registerCssFile('@web/css/view.css');
+$this->registerCssFile('@web/css/star-rating.css');
+$this->registerJsFile('@web/js/star-rating.min.js', ['depends' => [\yii\web\YiiAsset::class]]);
 
 /** @var yii\web\View $this */
 /** @var app\models\Order $model */
@@ -18,7 +20,8 @@ $this->title = 'Заказ №' . $model->id;
 
 $OrderItems = OrderItem::find()->where(['order_id' => $model->id])->all();
 
-function renderItems($model, $OrderItems, $commentedProductIds) {
+function renderItems($model, $OrderItems, $commentedProductIds)
+{
     $resHTML = '';
     foreach ($OrderItems as $item) {
         $isDelivered = $model->status->alias == 'Delivered';
@@ -40,7 +43,7 @@ function renderItems($model, $OrderItems, $commentedProductIds) {
                     ]
                 )
                 : ($alreadyRated
-                    ? '<div class="btn btn-accent w-100 fs-6 rounded-4 disabled">Оценено</div>'
+                    ? '<div class="btn btn-dark btn-change-status btn-accent d-flex justify-content-center align-items-center w-100 fs-6 rounded-4 disabled">Оценено</div>'
                     : '')
             )
             . '</div>';
@@ -220,56 +223,92 @@ function renderItems($model, $OrderItems, $commentedProductIds) {
 
                 <!-- Смена статуса -->
                 <div class="btn-wrapper ps-5">
-
                     <?php if ($model->status->alias == 'New'): ?>
-                        <div class="order-form d-flex gap-2 w-100">
 
-                            <?= Html::a(
-                                '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-handshake-icon lucide-handshake"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg> Принять',
-                                ['change-status', 'id' => $model->id, 'alias' => 'Collected'],
-                                [
-                                    'class' => 'btn btn-dark btn-change-status btn-accent d-flex justify-content-center align-items-center gap-2 w-100 fs-5 rounded-4',
-                                    'data-order-id' => $model->id,
-                                    'data-status-alias' => 'Collected',
-                                ],
-                            ) ?>
-
-                            <?= Html::a(
-                                '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x-icon lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> Отменить',
-                                ['change-status', 'id' => $model->id, 'alias' => 'Collected'],
-                                [
-                                    'class' => 'btn btn-outline-danger btn-change-status d-flex justify-content-center align-items-center gap-1 w-100 fs-5 rounded-4',
-                                    'data-order-id' => $model->id,
-                                    'data-status-alias' => 'Collected',
-                                ],
-                            ) ?>
-
-                        </div>
-
-                    <?php elseif ($model->status->alias == 'Collected'): ?>
-                        <div class="order-form d-flex flex-column">
-
-                            <?php $form = ActiveForm::begin(); ?>
-
-                            <label class="fs-5 text-dark mb-1">Назначить курьера</label>
-
-                            <div class="d-flex gap-2">
-                                <?= $form->field($delivery, 'courier_id', ['options' => ['class' => 'mb-0 w-100']])->label(false)->dropDownList(User::getCouriers(), ['prompt' => 'Назанчить курьера', 'class' => 'fs-5 rounded-4', 'data-order-id' => $model->id]) ?>
-
-                                <?= Html::submitButton('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-clock-icon lucide-clipboard-clock"><path d="M16 14v2.2l1.6 1"/><path d="M16 4h2a2 2 0 0 1 2 2v.832"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h2"/><circle cx="16" cy="16" r="6"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg> Назначить', [
-                                    'class' => 'btn btn-dark btn-appoint btn-appoint-courier btn-accent d-flex justify-content-center align-items-center gap-2 fs-6 rounded-4 px-4',
-                                    'data-pjax' => 0,
-                                    'data-order-id' => $model->id
-                                ]) ?>
-                            </div>
-
-                            <?php ActiveForm::end(); ?>
-                        </div>
+                        <?= $model->status->alias == 'New'
+                            ? Html::a('Отменить', ['cancel', 'order_id' => $model->id], ['class' => 'btn btn-change-status btn-outline-dark d-flex justify-content-center align-items-center gap-2 w-50 fs-5 rounded-4'])
+                            : '' ?>
                     <?php endif; ?>
                 </div>
             </div>
         </div>
+
+        <!-- Оценка курьера -->
+        <?php if ($model->status->alias == 'Delivered' && $model->delivery): ?>
+            <div class="courier-rating-section">
+                <h4 class="text-dark d-flex align-items-center gap-3 mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck-icon lucide-truck">
+                        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                        <path d="M15 18H9" />
+                        <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                        <circle cx="17" cy="18" r="2" />
+                        <circle cx="7" cy="18" r="2" />
+                    </svg>
+                    Курьер
+                </h4>
+
+                <div class="courier-content">
+                    <!-- Информация о курьере -->
+                    <div class="courier-info">
+                        <div class="d-flex justify-content-center align-items-center gap-3">
+                            <div class="courier-avatar">
+                                <?= strtoupper(mb_substr($model->delivery->courier->name, 0, 1)) . strtoupper(mb_substr($model->delivery->courier->surname, 0, 1)) ?>
+                            </div>
+                            <div>
+                                <h5 class="fs-4 mb-1"><?= $model->delivery->courier->surname . ' ' . $model->delivery->courier->name . ($model->delivery->courier->patronymic ? ' ' . $model->delivery->courier->patronymic : '') ?></h5>
+                                <span class="text-muted fs-6">
+                                    <span class="text-muted">Нет оценок</span>
+
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Оценка звездами -->
+
+                    <div class="rating-wrapper">
+                        <?php 
+                            $userRating = \app\models\Rating::getUserRatingForOrder(Yii::$app->user->id, $model->id);
+                            $ratingValue = $userRating ? $userRating->point : '';
+                            $isRated = $userRating !== null;
+                        ?>
+                        <label class="fs-6 mb-2 text-dark fit-content fw-semibold">Оцените работу курьера:</label>
+                        <select id="courier-rating-<?= $model->id ?>" class="courier-rating-select" 
+                            data-order-id="<?= $model->id ?>"
+                            data-user-id="<?= Yii::$app->user->id ?>">
+                            <option value="">Выберите оценку</option>
+                            <option value="5" <?= $ratingValue == 5 ? 'selected' : '' ?>>Отлично</option>
+                            <option value="4" <?= $ratingValue == 4 ? 'selected' : '' ?>>Хорошо</option>
+                            <option value="3" <?= $ratingValue == 3 ? 'selected' : '' ?>>Нормально</option>
+                            <option value="2" <?= $ratingValue == 2 ? 'selected' : '' ?>>Плохо</option>
+                            <option value="1" <?= $ratingValue == 1 ? 'selected' : '' ?>>Ужасно</option>
+                        </select>
+                        <div class="rating-message-container">
+                            <?php if ($isRated): ?>
+                                <div class="rating-message text-success mt-2">Вы оценили курьера на <?= $ratingValue ?> звезд</div>
+                            <?php endif; ?>
+                        </div>
+                    </div>
+
+
+                    <!-- Кнопка жалобы -->
+                    <div class="complaint-wrapper">
+                        <?= Html::a(
+                            '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-alert-circle"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg> Подать жалобу',
+                            ['#'],
+                            [
+                                'class' => 'btn btn-outline-danger btn-complaint d-flex justify-content-center align-items-center gap-2 rounded-4',
+                                'data-order-id' => $model->id,
+                                'id' => 'complaint-btn-' . $model->id
+                            ]
+                        ) ?>
+                    </div>
+                </div>
+            </div>
+        <?php endif; ?>
     </div>
     <?php Pjax::end(); ?>
 
 </div>
+
+<?php $this->registerJsFile('@web/js/rating.js', ['depends' => [\yii\web\YiiAsset::class]]); ?>

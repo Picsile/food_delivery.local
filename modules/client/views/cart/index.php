@@ -58,9 +58,9 @@ $this->title = 'Корзина';
         <div class="cart-buy d-flex flex-column gap-3 align-self-start w-25 h-auto p-4 border rounded-4 shadow-sm">
             <div class="d-flex justify-content-between fs-4 text-dark">
                 <span>Итого:</span>
-                <span id="cart-sum"><?= $cart ? $cart->sum + 0 : '0' ?> ₽</span>
+                <span id="cart-sum"><?= $cart ? (int) $cart->sum : '0' ?> ₽</span>
             </div>
-            <?= Html::a('Оформить заказ', ['/client/order/create', 'cart_id' => $cart?->id], ['id' => 'btn-create-order', 'class' => 'btn btn-accent d-flex align-items-center justify-content-center w-100 rounded-4 ' . ($cart->amount ? '' : 'disabled')]) ?>
+            <?= Html::a('Оформить заказ', ['/client/order/create', 'cart_id' => $cart?->id], ['id' => 'btn-create-order', 'class' => 'btn btn-accent d-flex align-items-center justify-content-center w-100 rounded-4 ' . ($cart?->amount ? '' : 'disabled')]) ?>
         </div>
     </div>
 

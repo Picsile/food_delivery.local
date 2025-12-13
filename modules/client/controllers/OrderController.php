@@ -7,6 +7,7 @@ use app\models\Order;
 use app\models\OrderItem;
 use app\models\Comment;
 use app\models\ProductSearch;
+use app\models\Rating;
 use app\models\Status;
 use app\modules\client\models\OrderSearch;
 use Yii;
@@ -128,6 +129,47 @@ class OrderController extends Controller
         }
 
         $this->redirect('index');
+    }
+
+    // Оценка курьера
+    public function actionRateCourier()
+    {
+        if (Yii::$app->request->isPost) {
+            $post = Yii::$app->request->post();
+            
+            // Ищем существующую оценку или создаем новую
+            $rating = null;
+            if (isset($post['Rating']['order_id'])) {
+                $rating = Rating::findOne([
+                    'order_id' => $post['Rating']['order_id'],
+                    'user_id' => Yii::$app->user->id
+                ]);
+            }
+            
+            if (!$rating) {
+                $rating = new Rating();
+            }
+
+            if ($rating->load($post)) {
+                // Находим заказ для получения курьера
+                $order = Order::findOne($rating->order_id);
+                if ($order && $order->delivery) {
+                    $rating->courier_id = $order->delivery->courier_id;
+                    $rating->user_id = Yii::$app->user->id;
+
+                    if ($rating->save()) {
+                        return $this->asJson(['success' => true]);
+                    } else {
+                        return $this->asJson([
+                            'success' => false,
+                            'message' => 'Ошибка сохранения',
+                            'errors' => $rating->errors
+                        ]);
+                    }
+                }
+            }
+        }
+        return $this->asJson(false);
     }
 
     /**

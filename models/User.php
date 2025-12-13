@@ -29,7 +29,7 @@ use yii\web\IdentityInterface;
  * @property FeaturedProducts[] $featuredProducts
  * @property Order[] $orders
  * @property Rating[] $ratings
- * @property Rating[] $ratings0
+ * @property Rating[] $ratingsGiven
  * @property Role $role
  */
 class User extends ActiveRecord implements IdentityInterface
@@ -158,7 +158,7 @@ class User extends ActiveRecord implements IdentityInterface
 
     /**
      * Gets query for [[Ratings]].
-     *
+     * Рейтинги, полученные курьером
      * @return \yii\db\ActiveQuery
      */
     public function getRatings()
@@ -167,11 +167,11 @@ class User extends ActiveRecord implements IdentityInterface
     }
 
     /**
-     * Gets query for [[Ratings0]].
-     *
+     * Gets query for [[RatingsGiven]].
+     * Рейтинги, выставленные пользователем
      * @return \yii\db\ActiveQuery
      */
-    public function getRatings0()
+    public function getRatingsGiven()
     {
         return $this->hasMany(Rating::class, ['user_id' => 'id']);
     }

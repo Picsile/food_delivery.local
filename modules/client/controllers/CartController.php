@@ -119,6 +119,17 @@ class CartController extends Controller
         return $this->asJson(Cart::getCount());
     }
 
+    // Данные корзины (количество и сумма) для обновления на клиенте
+    public function actionGetCartData()
+    {
+        $cart = Cart::findOne(['user_id' => Yii::$app->user->id]);
+
+        return $this->asJson([
+            'amount' => $cart?->amount ?? 0,
+            'sum' => (int) $cart?->sum ?? 0,
+        ]);
+    }
+
     /**
      * Finds the Cart model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
